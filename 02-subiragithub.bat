@@ -68,6 +68,23 @@ del /s /q /a:h "%~dp0desktop.ini" >nul 2>&1
 echo.
 
 REM ============================================================
+REM PASO: EJECUTAR 00-enlaces_internos.py EN SU CARPETA
+REM ============================================================
+IF EXIST "content\noticias\00-enlaces_internos.py" (
+    echo [PYTHON] Ejecutando 00-enlaces_internos.py...
+    cmd /c "cd /d "%~dp0content\noticias" && python 00-enlaces_internos.py"
+    IF %errorlevel% NEQ 0 (
+        echo Error %errorlevel%: al ejecutar 00-enlaces_internos.py
+        pause
+        EXIT /B %errorlevel%
+    )
+) ELSE (
+    ECHO No se encontró "content\noticias\00-enlaces_internos.py"
+    PAUSE
+    EXIT /B 1
+)
+
+REM ============================================================
 REM PASO 3: MOSTRAR INFORMACIÓN DEL REPOSITORIO
 REM ============================================================
 echo ============================================================

@@ -29,7 +29,7 @@ Por eso, debemos tener cuidado con las explicaciones apresuradas ante el sufrimi
 
 **Si Dios es bueno y todopoderoso, ¿por qué no impide todo sufrimiento?** Esta es una de las preguntas más difíciles de la fe.
 
-Dios no quiere el mal, ni es autor del pecado. Sin embargo, en su providencia puede permitirlo y, con su poder y su bondad, **hacer surgir de él un bien mayor, aunque muchas veces no alcancemos a comprender cómo**.
+Dios no quiere el mal, ni es autor del pecado. Sin embargo, en su [providencia](/noticias/gen/providencia-y-oracion-confiar-sin-quedarse-pasivos/) puede permitirlo y, con su poder y su bondad, **hacer surgir de él un bien mayor, aunque muchas veces no alcancemos a comprender cómo**.
 
 El Catecismo de la Iglesia Católica explica esta enseñanza con una afirmación de gran profundidad:
 
@@ -51,7 +51,7 @@ En la Cruz vemos hasta dónde llega el amor de Dios. Jesucristo sufrió una muer
 
 Lo que parecía una derrota definitiva se convirtió en el camino de la salvación.
 
-San Juan Pablo II profundizó en este misterio en su carta apostólica *Salvifici Doloris*, dedicada al sentido cristiano del sufrimiento humano. En ella explica que Cristo, mediante su Pasión y su Resurrección, ha dado al sufrimiento una dimensión nueva: **unido al amor de Dios, incluso aquello que nos hace sufrir puede convertirse en ocasión de gracia y de entrega**.
+San [Juan Pablo II](/noticias/santoral/10-22-San-Juan-Pablo-II/) profundizó en este misterio en su carta apostólica *Salvifici Doloris*, dedicada al sentido cristiano del sufrimiento humano. En ella explica que Cristo, mediante su Pasión y su Resurrección, ha dado al sufrimiento una dimensión nueva: **unido al amor de Dios, incluso aquello que nos hace sufrir puede convertirse en ocasión de gracia y de entrega**.
 
 Esto no significa que el dolor sea bueno por sí mismo ni que debamos buscarlo. Significa que, cuando llega, no tenemos que vivirlo separados de Cristo. Podemos acudir a Él con nuestras preguntas, nuestras lágrimas y nuestras debilidades, sabiendo que conoce desde dentro lo que significa sufrir.
 
@@ -63,7 +63,7 @@ La redención realizada por Jesucristo en la Cruz es completa y no necesita que 
 
 Una enfermedad, una limitación o una prueba que no podemos evitar pueden ser vividas desde la fe, no porque dejen de doler, sino porque podemos ponerlas en manos de Dios y pedirle que nos sostenga.
 
-A veces, esa unión con Cristo se manifiesta en pequeños gestos: seguir rezando en medio de la incertidumbre, aceptar la ayuda de otras personas, ofrecer una dificultad por alguien que necesita oración o encontrar fuerzas para continuar amando cuando las circunstancias son especialmente difíciles.
+A veces, esa unión con Cristo se manifiesta en pequeños gestos: seguir rezando en medio de [la incertidumbre](/noticias/gen/santa-clara-confiar-en-dios-desde-la-humildad/), aceptar la ayuda de otras personas, ofrecer una dificultad por alguien que necesita oración o encontrar fuerzas para continuar amando cuando las circunstancias son especialmente difíciles.
 
 No debemos exigir a quien sufre que encuentre rápidamente un significado a lo que está viviendo. Cada persona necesita su tiempo, y hay dolores que no se pueden explicar con unas cuantas palabras. Lo importante es saber que Cristo permanece cerca y que ninguna de nuestras dificultades le resulta ajena.
 
