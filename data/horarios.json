@@ -22,12 +22,12 @@
           "nombre": "Misa con niños",
           "hora": "Domingos, 11:00",
           "desde": "10-05",
-          "hasta": "12-24"          
+          "hasta": "12-22"          
         },
         {
           "nombre": "Misa con niños",
           "hora": "Domingos, 11:00",
-          "desde": "01-06",
+          "desde": "01-07",
           "hasta": "06-30"          
         },
         {
@@ -62,7 +62,15 @@
       "horarios": [
         {
           "nombre": "Exposición del Santísimo",
-          "hora": "Jueves, 10:00–19:30"
+          "hora": "Jueves, 10:00–19:30",
+          "desde": "09-01",
+          "hasta": "12-22" 
+        },
+        {
+          "nombre": "Exposición del Santísimo",
+          "hora": "Jueves, 10:00–19:30",
+          "desde": "01-15",
+          "hasta": "07-20" 
         },
         {
           "nombre": "Adoración nocturna",
@@ -80,11 +88,27 @@
       "horarios": [
         {
           "nombre": "Miércoles",
-          "hora": "17:00–18:00"
+          "hora": "17:00–18:00",
+          "desde": "09-01",
+          "hasta": "12-22" 
         },
         {
           "nombre": "Jueves",
-          "hora": "12:00–13:00"
+          "hora": "12:00–13:00",
+          "desde": "09-01",
+          "hasta": "12-22"
+        },
+        {
+          "nombre": "Miércoles",
+          "hora": "17:00–18:00",
+          "desde": "01-08",
+          "hasta": "07-20" 
+        },
+        {
+          "nombre": "Jueves",
+          "hora": "12:00–13:00",
+          "desde": "01-08",
+          "hasta": "07-20"
         }
       ]
     }

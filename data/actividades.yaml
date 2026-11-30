@@ -252,14 +252,14 @@
     tipo: semanal
     dias: [jueves]
 
-# Exposición al Santísimo
-- titulo: "Exposición del Santísimo"
-  hora: "10:00"
-  fin: "19:30"
-  url: "/exposicion-santisimo.html"
-  recurrencia:
-    tipo: semanal
-    dias: [jueves]
+# Exposición del Santísimo
+# - titulo: "Exposición del Santísimo"
+#   hora: "10:00"
+#   fin: "19:30"
+#   url: "/exposicion-santisimo.html"
+#   recurrencia:
+#     tipo: semanal
+#     dias: [jueves]
 
 # Manualidades
 - titulo: "Manualidades"
