@@ -1,5 +1,5 @@
 ﻿+++
-title = 'Novena a la Inmaculada Concepción - Día primero'
+title = 'Novena a la Inmaculada Concepción - Día sexto'
 subtitle = 'Rezamos el día de hoy correspondiente la novena de nuestra Madre'
 date = '2026-12-04T00:00:00+02:00'
 draft = false
