@@ -47,7 +47,7 @@ La importancia de Joaquín y Ana está relacionada especialmente con María.
 
 Dios quiso que su Hijo naciera verdaderamente de una mujer y entrara en nuestra historia humana. María fue preparada de manera especial para su misión y recibió una gracia singular desde su concepción.
 
-La Iglesia enseña que María fue concebida sin pecado original, verdad que celebra en la **Solemnidad de la Inmaculada Concepción**.
+La Iglesia enseña que María fue concebida sin pecado original, verdad que celebra en la **Solemnidad de la [Inmaculada Concepción](/noticias/santoral/12-08-Inmaculada-Concepcion/)**.
 
 Al contemplar a Joaquín y Ana, podemos recordar también que María vivió dentro de una familia y que, como toda persona, recibió de su entorno humano cuidado, educación y amor.
 

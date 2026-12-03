@@ -228,7 +228,7 @@ Ambrosio vivió esta enseñanza al aceptar el episcopado y poner sus bienes, con
 
 La Iglesia Católica celebra a **San Ambrosio el 7 de diciembre**.
 
-Esta fecha corresponde al día de su muerte, ocurrida el **4 de abril de 397**, pero su memoria litúrgica se celebra el 7 de diciembre, víspera de la solemnidad de la Inmaculada Concepción.
+Esta fecha corresponde al día de su muerte, ocurrida el **4 de abril de 397**, pero su memoria litúrgica se celebra el 7 de diciembre, víspera de la solemnidad de la [Inmaculada Concepción](/noticias/santoral/12-08-Inmaculada-Concepcion/).
 
 La elección de esta fecha está relacionada con la dedicación de la basílica que lleva su nombre en Milán.
 

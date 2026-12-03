@@ -110,8 +110,14 @@
   fecha: "2026-12-20"
   hora: "12:30"
   fin: "14:30"
-  url: ""
   icono: "🔆"
+
+- titulo: "Dia de la Inmaculada"
+  fecha: "2026-12-08"
+  hora: "19:30"
+  fin: "20:30"
+  visible: false
+
 
 # ----------- FESTIVIDADES -----------------
 

@@ -75,7 +75,7 @@ En ella explica cómo debe vivir un pastor de almas: con humildad, prudencia, or
 
 También escribió una conocida obra sobre la vida de san Benito, que ayudó a difundir el conocimiento de la espiritualidad benedictina.
 
-Por la profundidad y la importancia de sus enseñanzas, la Iglesia lo reconoce como **Doctor de la Iglesia**. San Gregorio es, además, uno de los cuatro grandes Doctores de la Iglesia de Occidente de la Antigüedad, junto con san Ambrosio, san Agustín y [san Jerónimo](/noticias/santoral/09-30-San-Jeronimo/).
+Por la profundidad y la importancia de sus enseñanzas, la Iglesia lo reconoce como **Doctor de la Iglesia**. San Gregorio es, además, uno de los cuatro grandes Doctores de la Iglesia de Occidente de la Antigüedad, junto con [san Ambrosio](/noticias/santoral/12-07-San-Ambrosio/), san Agustín y [san Jerónimo](/noticias/santoral/09-30-San-Jeronimo/).
 
 **¿Qué tiene que ver San Gregorio Magno con el canto gregoriano?**
 

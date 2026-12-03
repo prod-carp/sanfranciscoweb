@@ -59,7 +59,7 @@ Por eso, para los cristianos, celebrar su nacimiento no es solamente recordar qu
 
 ## María, una mujer preparada por Dios
 
-La Iglesia enseña que María fue concebida sin pecado original desde el primer instante de su existencia. Este privilegio recibe el nombre de **Inmaculada Concepción**.
+La Iglesia enseña que María fue concebida sin pecado original desde el primer instante de su existencia. Este privilegio recibe el nombre de **[Inmaculada Concepción](/noticias/santoral/12-08-Inmaculada-Concepcion/)**.
 
 Es importante no confundir la Inmaculada Concepción con el nacimiento de María.
 

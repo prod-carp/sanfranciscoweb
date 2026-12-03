@@ -42,7 +42,7 @@ Mónica sufrió al ver que su hijo se alejaba de la fe, pero no dejó de [confia
 
 La historia de ambos nos recuerda que la conversión de una persona puede necesitar tiempo. A veces queremos ver cambios inmediatos, pero Dios puede estar actuando de una manera que todavía no podemos percibir.
 
-## El encuentro con san Ambrosio
+## El encuentro con [san Ambrosio](/noticias/santoral/12-07-San-Ambrosio/)
 
 En el año 384, Agustín llegó a Milán para trabajar como profesor de retórica.
 

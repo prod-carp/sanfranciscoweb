@@ -19,7 +19,7 @@ En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.
 
 Dios te salve, María, llena eres de gracia, el Señor es contigo.
 
-Santísima Virgen María, Madre de Dios y Madre nuestra, nos reunimos hoy ante ti para preparar nuestro corazón a la celebración de tu Inmaculada Concepción.
+Santísima Virgen María, Madre de Dios y Madre nuestra, nos reunimos hoy ante ti para preparar nuestro corazón a la celebración de tu [Inmaculada Concepción](/noticias/santoral/12-08-Inmaculada-Concepcion/).
 
 Tú eres la llena de gracia, la mujer elegida por Dios desde toda la eternidad para ser la Madre de nuestro Salvador. En ti contemplamos la belleza de una vida completamente entregada al Señor.
 

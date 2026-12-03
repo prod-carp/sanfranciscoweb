@@ -299,12 +299,8 @@ ENLACES_INTERNOS = {
     "presentación de María": "/noticias/santoral/11-21-presentacion-maria/",
     "san Andrés": "/noticias/santoral/11-30-San-Andres/",
     "san Francisco Javier": "/noticias/santoral/12-03-San-Francisco-Javier/",
-
-    # santoral\12-07-San-Ambrosio.md
-    # "PALABRA CLAVE": "/noticias/santoral/12-07-San-Ambrosio/",
-
-    # santoral\12-08-Inmaculada-Concepcion.md
-    # "PALABRA CLAVE": "/noticias/santoral/12-08-Inmaculada-Concepcion/",
+    "San Ambrosio": "/noticias/santoral/12-07-San-Ambrosio/",
+    "Inmaculada Concepción": "/noticias/santoral/12-08-Inmaculada-Concepcion/",
 
     # santoral\12-14-San-Juan-de-la-Cruz.md
     # "PALABRA CLAVE": "/noticias/santoral/12-14-San-Juan-de-la-Cruz/",

@@ -32,7 +32,7 @@ Y esto no la aleja de nosotros. Al contrario: desde el cielo, María intercede p
 
 Aunque no está narrada directamente en la Biblia, la Asunción tiene **fundamentos sólidos** en la fe de la Iglesia. No es un invento ni una leyenda. Es la conclusión lógica de todo lo que Dios hizo en María.
 
-Piensa: María fue elegida para ser la Madre de Jesús, el Hijo de Dios. Desde el primer instante de su existencia, fue preservada del pecado original por un privilegio único: la **Inmaculada Concepción**. Su vida estuvo completamente unida a la de su Hijo. Lo acompañó desde Belén hasta la cruz. Y después de la resurrección, permaneció junto a los apóstoles, orando y esperando el don del Espíritu Santo.
+Piensa: María fue elegida para ser la Madre de Jesús, el Hijo de Dios. Desde el primer instante de su existencia, fue preservada del pecado original por un privilegio único: la **[Inmaculada Concepción](/noticias/santoral/12-08-Inmaculada-Concepcion/)**. Su vida estuvo completamente unida a la de su Hijo. Lo acompañó desde Belén hasta la cruz. Y después de la resurrección, permaneció junto a los apóstoles, orando y esperando el don del Espíritu Santo.
 
 Si María estuvo tan profundamente unida a Cristo, ¿cómo podría la muerte tener poder sobre ella? **El pecado introdujo la muerte en el mundo, y María, libre de pecado, no estaba sujeta a esa ley.** Por eso, la Iglesia contempla su Asunción como la coronación de una vida de entrega total a Dios.
 

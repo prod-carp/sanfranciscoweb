@@ -190,7 +190,7 @@ Entre quienes defendieron esta enseñanza encontramos a:
 * [San Ignacio de Antioquía](/noticias/santoral/10-17-San-Ignacio-de-Antioquia/).
 * San Ireneo de Lyon.
 * San Atanasio.
-* San Ambrosio.
+* [San Ambrosio](/noticias/santoral/12-07-San-Ambrosio/).
 * [San Agustín](/noticias/santoral/08-28-San-Agustín/).
 * [San Jerónimo](/noticias/santoral/09-30-San-Jeronimo/).
 
