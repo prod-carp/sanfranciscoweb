@@ -102,7 +102,6 @@
   hora: "10:00"
   fin: "18:00"
   destacado: true
-  visible: true
 #  url: "/actualidad/mercadillo-solidario/"
 
 
@@ -352,6 +351,16 @@
   fin: "10:55"
   url: "/mision-david.html"
   icono: "🌈"
+  recurrencia:
+    tipo: semanal
+    dias: [domingo]
+
+# Mision David
+- titulo: "Coro de niños"
+  hora: "10:35"
+  fin: "10:55"
+  url: "/corojoven.html"
+  icono: "🎵"
   recurrencia:
     tipo: semanal
     dias: [domingo]
