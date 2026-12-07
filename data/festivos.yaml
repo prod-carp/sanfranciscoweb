@@ -1,0 +1,40 @@
+# FESTIVOS Y HORARIOS ESPECIALES DE LA PARROQUIA
+# Guardar en /data/festivos.yaml.
+# fecha: "MM-DD" se repite todos los años; "AAAA-MM-DD" solo ese día.
+# Una fecha concreta tiene prioridad sobre una fecha anual.
+# titulo: descripción informativa; no crea una actividad en la agenda.
+# horario:
+#   festivo: aplica misas de domingos y festivos, sin las exclusivas de domingo
+#            salvo cuando la fecha cae en domingo.
+#   ordinario: conserva los horarios habituales del día de la semana.
+#   personalizado: no genera misas desde horarios.json; añadirlas manualmente
+#                  en actividades.yaml si corresponde.
+# Las actividades recurrentes solo se omiten en días festivos o personalizados
+# si tienen recurrencia.excluir-festivos: true. Un domingo normal no cuenta.
+# Este archivo no es un calendario civil ni litúrgico oficial: configurar
+# según los horarios reales de la parroquia. Fechas variables: revisar cada año.
+# Ejemplo de excepción puntual (descomentar y adaptar):
+# - titulo: "Horario especial"
+#   fecha: "2027-12-25"
+#   horario: personalizado
+
+- titulo: "Inmaculada Concepción"
+  fecha: "12-08"
+  horario: festivo
+
+# Otras fechas propuestas: descomentar una vez confirmado el horario parroquial.
+# - titulo: "Santa María, Madre de Dios"
+#   fecha: "01-01"
+#   horario: festivo
+# - titulo: "Epifanía del Señor"
+#   fecha: "01-06"
+#   horario: festivo
+# - titulo: "Asunción de la Virgen"
+#   fecha: "08-15"
+#   horario: festivo
+# - titulo: "Todos los Santos"
+#   fecha: "11-01"
+#   horario: festivo
+# - titulo: "Natividad del Señor"
+#   fecha: "12-25"
+#   horario: festivo

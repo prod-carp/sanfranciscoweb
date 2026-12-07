@@ -50,6 +50,80 @@
 #     tipo: mensual
 #     dia: domingo
 #     ordinal: 2
+#
+# ACTUALIZACIÓN:
+#
+# AGENDA PARROQUIAL - ACTIVIDADES
+# Fechas puntuales: "AAAA-MM-DD". Horas: "HH:MM".
+# Las horas se interpretan en la zona horaria del navegador (usar Madrid).
+# Si se omite fin, la duración predeterminada es de 30 minutos.
+# Campos:
+# - titulo: obligatorio (también sirve de comentario en anulaciones).
+# - fecha: obligatoria para actividades puntuales; omitir en recurrentes.
+# - hora: obligatoria; fin: opcional.
+# - url, icono: opcionales; se intentan resolver por palabras clave.
+# - destacado: true para optar a la plaza destacada en la lista compacta.
+# - extraordinario: true/false (opcional).
+# - visible: true (por defecto), false (ignorar), anular (suprimir).
+#   anular elimina TODOS los eventos de la misma fecha y hora de inicio,
+#   incluso los de actividades.yaml. No muestra tarjeta ni necesita fin.
+#   No elimina eventos que comiencen a otra hora aunque se solapen.
+# Prioridad normal: actividades.yaml > eventos.json > horarios.json.
+# En empate dentro de una fuente se conserva la primera entrada.
+# Las anulaciones tienen prioridad absoluta, sin importar su posición.
+#
+# EJEMPLO PUNTUAL
+# - titulo: "Mercadillo solidario"
+#   fecha: "2026-12-13"
+#   hora: "10:00"
+#   fin: "14:00"
+#   destacado: true
+#   visible: true
+#   icono: "🤝"
+#
+# EJEMPLO DE ANULACIÓN
+# - titulo: "No hay misa por la tarde"
+#   fecha: "2026-12-08"
+#   hora: "19:30"
+#   visible: anular
+#
+# RECURRENCIA SEMANAL CON PERIODOS ANUALES
+# - titulo: "Coro de niños"
+#   hora: "10:35"
+#   fin: "10:55"
+#   url: "/corojoven.html"
+#   icono: "🎵"
+#   recurrencia:
+#     tipo: semanal
+#     dias: [domingo]
+#     periodos:
+#       - fecha-inicio: "10-02"
+#         fecha-fin: "12-20"
+#       - fecha-inicio: "01-10"
+#         fecha-fin: "06-20"
+#     excluir-festivos: false
+#
+# RECURRENCIA MENSUAL
+# - titulo: "Adoración nocturna"
+#   hora: "18:30"
+#   fin: "23:30"
+#   recurrencia:
+#     tipo: mensual
+#     dia: sabado
+#     ordinal: 2
+#     excluir-festivos: true
+#
+# REGLAS DE RECURRENCIA
+# - semanal: dias admite varios días, por ejemplo [martes, jueves].
+# - mensual: dia y ordinal (1 a 5, o -1 para el último del mes).
+# - periodos: opcional en ambos tipos. Fechas "MM-DD", sin año, inclusivas.
+#   Se repiten cada año. Se admite cruzar diciembre/enero ("11-01" a "02-28").
+#   La actividad se genera si está dentro de al menos un periodo válido.
+#   Sin periodos se repite todo el año. periodos: [] la desactiva todo el año.
+# - excluir-festivos: true omite días con horario festivo o personalizado
+#   en festivos.yaml. Por defecto false. No omite domingos normales.
+# - visible: anular también funciona con recurrencias.
+# - Los cambios de datos requieren volver a publicar la web con Hugo.
 
 
 
@@ -111,11 +185,11 @@
   fin: "14:30"
   icono: "🔆"
 
-- titulo: " "
-  fecha: "2026-12-08"
-  hora: "19:30"
-  fin: "20:30"
-  visible: true
+# - titulo: " "
+#  fecha: "2026-12-08"
+#  hora: "19:30"
+#  fin: "20:30"
+#  visible: true
 
 
 # ----------- FESTIVIDADES -----------------

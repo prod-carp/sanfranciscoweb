@@ -10,6 +10,7 @@
         {
           "nombre": "Martes a sábados",
           "hora": "19:30",
+          "aplica": "laborable",
           "temporadas": [
             {
               "desdeMes": 7,
@@ -32,6 +33,7 @@
         },
         {
           "nombre": "Domingos y festivos",
+          "aplica": "domingo_y_festivo",
           "hora": "12:30"
         }
       ]

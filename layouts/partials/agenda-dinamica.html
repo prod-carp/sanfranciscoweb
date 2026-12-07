@@ -7,6 +7,7 @@
     - data/eventos.json
     - data/horarios.json (solo la sección "misas" genera recurrencias)
     - data/actividades.yaml
+    - data/festivos.yaml (opcional: fechas MM-DD o AAAA-MM-DD)
 
   actividades.yaml admite:
     - Eventos puntuales: fecha + hora (+ fin opcional)
@@ -28,6 +29,7 @@
 {{ $eventos := site.Data.eventos | default (slice) }}
 {{ $horarios := site.Data.horarios | default dict }}
 {{ $actividades := site.Data.actividades | default (slice) }}
+{{ $festivos := site.Data.festivos | default (slice) }}
 
 <section class="agenda-dinamica" id="agenda-dinamica" aria-label="Agenda parroquial">
   <div class="agenda-dinamica__principal">
@@ -309,6 +311,7 @@
 <script type="application/json" id="agenda-datos-eventos">{{ $eventos | jsonify | safeJS }}</script>
 <script type="application/json" id="agenda-datos-horarios">{{ $horarios | jsonify | safeJS }}</script>
 <script type="application/json" id="agenda-datos-manuales">{{ $actividades | jsonify | safeJS }}</script>
+<script type="application/json" id="agenda-datos-festivos">{{ $festivos | jsonify | safeJS }}</script>
 
 <script>
 (() => {
@@ -323,6 +326,7 @@
   const eventosCalendario = leer('agenda-datos-eventos') || [];
   const datosHorarios = leer('agenda-datos-horarios') || {};
   const actividadesManuales = leer('agenda-datos-manuales') || [];
+  const festivos = leer('agenda-datos-festivos') || [];
   const ahora = () => new Date();
 
   // Ventana de generación de recurrencias (en días desde hoy).
@@ -365,6 +369,16 @@
     return temporada?.hora || item.hora || '';
   }
   function esDomingo(d) { return d.getDay() === 0; }
+  // Una fecha concreta tiene prioridad sobre una fecha anual.
+  function regimenDia(d) {
+    const clave = claveDia(d);
+    const entrada = festivos.find(f => f?.fecha === clave)
+      || festivos.find(f => f?.fecha === clave.slice(5));
+    return entrada?.horario || (entrada ? 'festivo' : 'ordinario');
+  }
+  function esFestivo(d) {
+    return ['festivo', 'personalizado'].includes(regimenDia(d));
+  }
   function generarMisas() {
     const secciones = datosHorarios.secciones || [];
     const seccion = secciones.find(s => s.id === 'misas' && s.visible !== false);
@@ -373,6 +387,8 @@
     const base = inicioDia(ahora());
     for (let offset=0; offset<120; offset++) {
       const dia = new Date(base); dia.setDate(base.getDate()+offset);
+      const regimen = regimenDia(dia);
+      if (regimen === 'personalizado') continue;
       for (const item of (seccion.horarios || [])) {
         if (!dentroTemporada(item,dia)) continue;
         const nombre = normalizar(item.nombre);
@@ -388,6 +404,17 @@
           ];
           coincide = dias.some(([texto,n]) => nombre.includes(texto) && dia.getDay() === n);
         }
+        // El atributo aplica es opcional; conserva los días habituales en laborable.
+        const aplica = normalizar(item.aplica);
+        const domingo = esDomingo(dia);
+        const festivo = regimen === 'festivo';
+        if (aplica === 'laborable') coincide = coincide && !festivo && !domingo;
+        else if (aplica === 'domingo_y_festivo') coincide = domingo || festivo;
+        else if (aplica === 'domingo') coincide = domingo;
+        else if (aplica === 'festivo') coincide = festivo;
+        else if (nombre.includes('festivo') || textoHorario.includes('festivo')) {
+          coincide = festivo || ((nombre.includes('domingo') || textoHorario.includes('domingo')) && domingo);
+        } else if (festivo && !domingo) coincide = false;
         if (!coincide) continue;
         const hora = parseHora(horaDeTemporada(item,dia));
         if (!hora) continue;
@@ -427,6 +454,24 @@
       return new Date(year, monthIndex, ultimo.getDate() - delta);
     }
   }
+  // Intervalos anuales inclusivos, incluso si cruzan el 31 de diciembre.
+  function mmddValido(valor) {
+    const m = String(valor || '').match(/^(\d{2})-(\d{2})$/);
+    if (!m) return false;
+    const d = new Date(2000, Number(m[1])-1, Number(m[2]));
+    return d.getMonth() === Number(m[1])-1 && d.getDate() === Number(m[2]);
+  }
+  function recurrenciaActiva(rec, d) {
+    if (rec['excluir-festivos'] === true && esFestivo(d)) return false;
+    if (rec.periodos === undefined) return true;
+    if (!Array.isArray(rec.periodos)) return false;
+    const mmdd = claveDia(d).slice(5);
+    return rec.periodos.some(p => {
+      const inicio = p?.['fecha-inicio'], fin = p?.['fecha-fin'];
+      if (!mmddValido(inicio) || !mmddValido(fin)) return false;
+      return inicio <= fin ? mmdd >= inicio && mmdd <= fin : mmdd >= inicio || mmdd <= fin;
+    });
+  }
   function fechasRecurrencia(rec, base, diasVentana) {
     const salida = [];
     if (!rec || !rec.tipo) return salida;
@@ -450,7 +495,7 @@
         cursor = new Date(cursor.getFullYear(), cursor.getMonth()+1, 1);
       }
     }
-    return salida;
+    return salida.filter(d => recurrenciaActiva(rec, d));
   }
   // ------------------------------------------------------------------------
 
@@ -493,12 +538,12 @@
         }
       }
     }
-    return construirEvento({
+    return { ...construirEvento({
       titulo:item.titulo, inicio, fin,
       fuente:'actividades', prioridad:3,
       url:item.url, icono:item.icono,
-      destacado:item.destacado, extraordinario:item.extraordinario
-    });
+      destacado:item.destacado, extraordinario:item.extraordinario, recurrente: !!diaOverride
+    }), anular: item.visible === 'anular' };
   }
 
   function convertirCalendario(item) {
@@ -538,11 +583,13 @@
       ...eventosCalendario.map(convertirCalendario).filter(Boolean),
       ...manualesExpandidas
     ];
+    // Las anulaciones bloquean la hora completa, sin crear tarjetas.
+    const anuladas = new Set(manualesExpandidas.filter(e => e.anular).map(claveConflicto));
     // Un evento por hora de inicio: actividades.yaml > eventos.json > horarios.json.
     const elegidos = new Map();
     for (const e of todos.sort((a,b) => b.prioridad-a.prioridad)) {
       const k = claveConflicto(e);
-      if (!elegidos.has(k)) elegidos.set(k,e);
+      if (!anuladas.has(k) && !elegidos.has(k)) elegidos.set(k,e);
     }
     return [...elegidos.values()]
       .sort((a,b)=>a.inicio-b.inicio)
