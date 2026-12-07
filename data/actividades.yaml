@@ -282,6 +282,7 @@
   recurrencia:
     tipo: semanal
     dias: [martes]
+    excluir-festivos: true
 
 # Grupo Cana
 - titulo: "Caná"
@@ -292,6 +293,7 @@
   recurrencia:
     tipo: semanal
     dias: [miercoles]
+    excluir-festivos: true
 
 # Despacho parroquial
 - titulo: "Despacho parroquial"
@@ -301,6 +303,7 @@
   recurrencia:
     tipo: semanal
     dias: [miercoles]
+    excluir-festivos: true
 
 # Confesiones
 - titulo: "Confesiones"
@@ -311,6 +314,7 @@
   recurrencia:
     tipo: semanal
     dias: [jueves]
+    excluir-festivos: true
 
 # Despacho parroquial
 - titulo: "Despacho parroquial"
@@ -320,6 +324,7 @@
   recurrencia:
     tipo: semanal
     dias: [jueves]
+    excluir-festivos: true
 
 # Grupo de oración
 - titulo: "Grupo de oración"
@@ -330,6 +335,7 @@
   recurrencia:
     tipo: semanal
     dias: [jueves]
+    excluir-festivos: true
 
 # Exposición del Santísimo
 # - titulo: "Exposición del Santísimo"
@@ -349,6 +355,7 @@
   recurrencia:
     tipo: semanal
     dias: [jueves]
+    excluir-festivos: true
 
 # Grupo de oración
 - titulo: "Oración de las madres"
@@ -359,6 +366,7 @@
   recurrencia:
     tipo: semanal
     dias: [jueves]
+    excluir-festivos: true
 
 # Cáritas
 - titulo: "Cáritas"
@@ -369,6 +377,7 @@
   recurrencia:
     tipo: semanal
     dias: [jueves]
+    excluir-festivos: true
 
 # Manualidades2
 - titulo: "Manualidades"
@@ -379,6 +388,7 @@
   recurrencia:
     tipo: semanal
     dias: [viernes]
+    excluir-festivos: true
 
 # Confirmación
 - titulo: "Jóvenes para confirmación"
@@ -389,6 +399,7 @@
   recurrencia:
     tipo: semanal
     dias: [viernes]
+    excluir-festivos: true
 
 # Liturgia
 - titulo: "Preparación liturgia"
@@ -398,6 +409,7 @@
   recurrencia:
     tipo: semanal
     dias: [viernes]
+    excluir-festivos: true
 
 # Sabados
 # - titulo: "Life Teen"
@@ -408,6 +420,7 @@
 #   recurrencia:
 #     tipo: semanal
 #     dias: [sabado]
+#     excluir-festivos: true
 
 # Monaguillos
 - titulo: "Monaguillos"
@@ -418,6 +431,11 @@
   recurrencia:
     tipo: semanal
     dias: [domingo]
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-23"
+      - fecha-inicio: "01-10"
+        fecha-fin: "06-20"
 
 # Mision David
 - titulo: "Misión David"
@@ -428,8 +446,13 @@
   recurrencia:
     tipo: semanal
     dias: [domingo]
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-23"
+      - fecha-inicio: "01-10"
+        fecha-fin: "06-20"
 
-# Mision David
+# CORO
 - titulo: "Coro de niños"
   hora: "10:35"
   fin: "10:55"
@@ -438,3 +461,8 @@
   recurrencia:
     tipo: semanal
     dias: [domingo]
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-23"
+      - fecha-inicio: "01-10"
+        fecha-fin: "06-20"
