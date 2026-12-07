@@ -111,11 +111,11 @@
   fin: "14:30"
   icono: "🔆"
 
-- titulo: "Dia de la Inmaculada"
+- titulo: " "
   fecha: "2026-12-08"
   hora: "19:30"
   fin: "20:30"
-  visible: false
+  visible: true
 
 
 # ----------- FESTIVIDADES -----------------
