@@ -1,4 +1,5 @@
 import { apiFetch } from "../../js/backend.js";
+import { articleToForm } from "../../js/article-form.js";
 
 import {
   getAuth,
@@ -72,6 +73,11 @@ onAuthStateChanged(
     const email = user.email || "";
     const role = getUserRole(email);
     const roleName = getRoleName(role);
+
+    if (administrativeReview && role === "group") {
+      window.location.replace("/admin/dashboard/");
+      return;
+    }
 
     console.log("Usuario autenticado:", email);
     console.log("Rol:", roleName);
@@ -228,21 +234,6 @@ async function loadArticleFromD1(
     // CONVERTIR FORMATO D1 → FORMATO REVIEW
     // ------------------------------------------------------
 
-let category = "";
-try {
-  const categories = JSON.parse(article.categories || "[]");
-  category = categories[0] || "";
-} catch {
-  category = article.categories || "";
-}
-
-let tags = [];
-try {
-  tags = JSON.parse(article.tags || "[]");
-} catch {
-  tags = [];
-}
-
 // CARGAR IMAGEN PRIVADA DESDE R2
 let imageUrl = "";
 if (article.image_source !== "internal" && article.image_key) {
@@ -268,40 +259,11 @@ if (article.image_source !== "internal" && article.image_key) {
 }
 
 
-const reviewData = {
-  id: article.id,
-  title: article.title,
-  subtitle: article.subtitle,
-  category,
-  tags,
-  publicationDate: article.publication_date,
-  content: article.content,
-
-  previewUrl: imageUrl,
-  imageSource: article.image_source || "upload",
-  imageUrl: article.image_url,
-  imageAlt: article.image_alt,
-  imageKey: article.image_key,
-
-  highlight: Number(article.highlight) === 1,
-  highlightDays: article.highlight_days,
-
-  recurring: Boolean(article.recurrence_type),
-  recurringType: article.recurrence_type,
-
-  baseMonth: article.base_date ? article.base_date.split("/")[0] : "",
-  baseDay: article.base_date ? article.base_date.split("/")[1] : "",
-  annualDaysBefore: article.start_date,
-  annualDaysAfter: article.end_date,
-
-  liturgicalType: article.liturgical_type,
-  daysBefore: article.days_before,
-  daysAfter: article.days_after,
-
-  status: article.status,
-  authorEmail: article.author_email,
-  submittedAt: article.submitted_at
-};
+    const reviewData = {
+      ...articleToForm(article),
+      previewUrl: imageUrl,
+      canReturn: result.canReturn === true
+    };
 
 
     // ------------------------------------------------------
@@ -348,6 +310,11 @@ const reviewContent = document.getElementById("review-content");
 const reviewMeta = document.getElementById("review-meta");
 const modifyButton = document.getElementById("modify-button");
 const approveButton = document.getElementById("approve-submit-button");
+const editorialActions = document.getElementById("editorial-actions");
+const returnReason = document.getElementById("return-reason");
+const returnButton = document.getElementById("return-article-button");
+const deleteButton = document.getElementById("delete-article-button");
+let editorialArticle = null;
 
 
 // ==========================================================
@@ -355,6 +322,11 @@ const approveButton = document.getElementById("approve-submit-button");
 // ==========================================================
 
 function showReview(data) {
+  editorialArticle = administrativeReview && data.canReturn ? data : null;
+  editorialActions.hidden = !editorialArticle;
+  if (data.correction && approveButton.dataset.action === "submit") {
+    approveButton.textContent = "Reenviar para aprobación →";
+  }
 
   // Guardar los datos actuales de la revisión
 
@@ -403,6 +375,44 @@ function showReview(data) {
   reviewMeta.innerHTML = meta;
 
 }
+
+async function applyEditorialAction(remove) {
+  const user = auth.currentUser;
+  if (!editorialArticle || !user || approveButton.disabled) return;
+  if (remove && !window.confirm(`¿Eliminar definitivamente «${editorialArticle.title}»?`)) return;
+
+  const controls = [approveButton, modifyButton, returnButton, deleteButton, returnReason];
+  controls.forEach(control => { control.disabled = true; });
+  try {
+    const path = `/api/admin/articles/${encodeURIComponent(editorialArticle.id)}`;
+    const headers = { Authorization: `Bearer ${await user.getIdToken()}` };
+    const options = remove ? {
+      method: "DELETE", headers: { ...headers, "X-Article-Revision": editorialArticle.revision }
+    } : {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({ reason: returnReason.value.trim(), revision: editorialArticle.revision })
+    };
+    const response = await apiFetch(remove ? path : `${path}/return`, options);
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "No se ha podido completar la acción.");
+    }
+    sessionStorage.removeItem("pending-review");
+    sessionStorage.removeItem("editing-article");
+    alert(remove ? "Artículo eliminado." : "Artículo devuelto al colaborador para corregirlo.");
+    window.location.replace("/admin/dashboard/");
+  } catch (error) {
+    alert(error.message);
+    controls.forEach(control => { control.disabled = false; });
+  }
+}
+
+editorialActions.addEventListener("submit", event => {
+  event.preventDefault();
+  applyEditorialAction(false);
+});
+deleteButton.addEventListener("click", () => applyEditorialAction(true));
 
 
 // ==========================================================
@@ -806,7 +816,7 @@ modifyButton.addEventListener(
 
 
       window.location.href =
-        "/admin/editor/";
+        data.correction ? `/admin/editor/?corregir=${encodeURIComponent(data.id)}` : "/admin/editor/";
 
     } catch (error) {
 
@@ -1139,6 +1149,9 @@ if (
       }
 
 
+      reviewData.revision = updateResult.revision;
+      if (editorialArticle) editorialArticle.revision = updateResult.revision;
+
       console.log(
         "✅ Artículo existente actualizado antes de aprobar."
       );
@@ -1150,6 +1163,7 @@ if (
     // APROBAR EL ARTÍCULO
     // ----------------------------------------------------
 
+    sessionStorage.setItem("pending-review", JSON.stringify(reviewData));
     const response =
       await apiFetch(
         `/api/admin/articles/${encodeURIComponent(articleId)}/approve`,
@@ -1161,7 +1175,8 @@ if (
           headers: {
 
             "Authorization":
-              `Bearer ${idToken}`
+              `Bearer ${idToken}`,
+            ...(reviewData.revision ? { "X-Article-Revision": reviewData.revision } : {})
 
           }
 
@@ -1261,7 +1276,9 @@ if (
 
     const confirmed =
       window.confirm(
-        "¿Quieres enviar esta noticia para su aprobación?"
+        reviewData.correction
+          ? "¿Quieres reenviar este artículo corregido para su aprobación?"
+          : "¿Quieres enviar esta noticia para su aprobación?"
       );
 
 
@@ -1316,13 +1333,14 @@ if (
       // Enviar al Worker
       // ----------------------------------------------------
 
+      const { previewUrl, ...submission } = reviewData;
       const response =
         await apiFetch(
-          "/api/articles",
+          reviewData.correction ? `/api/articles/mine/${encodeURIComponent(reviewData.id)}` : "/api/articles",
           {
 
             method:
-              "POST",
+              reviewData.correction ? "PUT" : "POST",
 
             headers: {
 
@@ -1336,7 +1354,7 @@ if (
 
             body:
               JSON.stringify(
-                reviewData
+                submission
               )
 
           }
@@ -1394,15 +1412,14 @@ if (
 
 
       alert(
-        "✅ La noticia se ha enviado correctamente para su aprobación."
+        reviewData.correction
+          ? "El artículo corregido se ha reenviado para aprobación."
+          : "La noticia se ha enviado correctamente para su aprobación."
       );
 
 
-      // Por ahora volvemos al editor.
-      // Posteriormente iremos al panel del colaborador.
-
       window.location.href =
-        "/admin/editor/";
+        "/admin/dashboard/";
 
     } catch (error) {
 
@@ -1424,7 +1441,7 @@ if (
         false;
 
       approveButton.textContent =
-        "Enviar para aprobación →";
+        reviewData.correction ? "Reenviar para aprobación →" : "Enviar para aprobación →";
 
     }
 

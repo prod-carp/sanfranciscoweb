@@ -1,0 +1,12 @@
+{{- $images := slice -}}
+{{- range resources.Match "editor-image-library/**" -}}
+  {{- $path := strings.TrimPrefix "/editor-image-library/" .Name -}}
+  {{- if and (in (slice ".webp" ".png" ".jpg" ".jpeg") (lower (path.Ext $path))) (eq .ResourceType "image") -}}
+    {{- with try (.Fit "360x280 webp q78") -}}
+      {{- with .Value -}}
+        {{- $images = $images | append (dict "path" (printf "/assets/images/%s" $path) "thumbnail" .RelPermalink) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (resources.FromString "admin/editor/image-catalog.json" ($images | jsonify)).RelPermalink -}}

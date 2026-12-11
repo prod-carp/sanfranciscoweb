@@ -51,6 +51,7 @@
 
     </div>
 
+    <a class="logout-button dashboard-return" href="/admin/dashboard/">Volver al panel</a>
   </header>
 
 
@@ -60,6 +61,11 @@
        ===================================================== -->
 
   <main class="admin-container" inert>
+
+    <section id="correction-notice" class="admin-card" aria-labelledby="correction-title" hidden>
+      <h2 id="correction-title">Artículo devuelto para corregir</h2>
+      <p class="correction-reason" id="correction-reason"></p>
+    </section>
 
 
     <!-- INFORMACIÓN DEL USUARIO -->
@@ -680,6 +686,7 @@
   </div>
   <div id="internal-panel" hidden>
     <p class="field-help">Puedes reutilizar una imagen que ya esté publicada en nuestra web. No es necesario volver a subirla.</p>
+    <button id="open-image-library" class="button button-preview" type="button" aria-haspopup="dialog">Abrir galería de imágenes</button>
     <div class="form-group">
       <label for="internal-url">Dirección de la imagen</label>
       <div class="internal-image-row">
@@ -689,6 +696,32 @@
       <p id="internal-status" class="field-help" role="status"></p>
     </div>
     <img id="internal-preview" alt="Vista previa de la imagen" hidden>
+    <dialog id="image-library" aria-labelledby="image-library-title" data-catalog="{{ partial "editor-image-library.html" . }}">
+      <header class="image-library-header">
+        <h3 id="image-library-title">Galería de imágenes</h3>
+        <button id="close-image-library" class="button button-preview" type="button" autofocus>Cerrar</button>
+      </header>
+      <div id="image-library-browse">
+        <div class="form-group">
+          <label for="image-library-folder">Carpeta</label>
+          <select id="image-library-folder" disabled></select>
+        </div>
+        <p id="image-library-status" class="field-help" role="status" tabindex="-1"></p>
+        <div id="image-library-grid"></div>
+        <nav id="image-library-pages" aria-label="Páginas de imágenes" hidden>
+          <button id="image-library-previous" class="button button-preview" type="button">Anterior</button>
+          <button id="image-library-next" class="button button-preview" type="button">Siguiente</button>
+        </nav>
+      </div>
+      <div id="image-library-preview" hidden>
+        <button id="image-library-back" class="button button-preview" type="button">Volver a la galería</button>
+        <figure>
+          <img id="image-library-full" alt="">
+          <figcaption id="image-library-filename"></figcaption>
+        </figure>
+        <button id="image-library-select" class="button button-submit" type="button">Usar esta imagen</button>
+      </div>
+    </dialog>
   </div>
   <div class="form-group">
     <label for="image-alt">Texto alternativo de la imagen</label>
@@ -897,7 +930,7 @@
     id="content-counter"
     class="character-counter"
   >
-    0 / 10.000 · mínimo 300
+    0 / 13.000 · mínimo 300
   </div>
 
 

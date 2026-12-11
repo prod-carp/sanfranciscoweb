@@ -36,7 +36,7 @@ const errorMessage = document.getElementById("error-message");
 onAuthStateChanged(auth, (user) => {
 
   if (user) {
-    window.location.href = "/admin/editor/";
+    window.location.replace("/admin/dashboard/");
   }
 
 });
@@ -65,8 +65,6 @@ loginForm.addEventListener("submit", async (event) => {
       email,
       password
     );
-
-    window.location.href = "/admin/dashboard/";
 
   } catch (error) {
 

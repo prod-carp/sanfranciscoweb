@@ -6,6 +6,14 @@ defaultContentLanguage = "es"
 # Para URLs más limpias
 relativeURLs = false
 
+[[module.mounts]]
+  source = 'assets'
+  target = 'assets'
+
+[[module.mounts]]
+  source = 'static/assets/images'
+  target = 'assets/editor-image-library'
+
 # No publicar automáticamente contenido con fecha futura
 buildFuture = false
 

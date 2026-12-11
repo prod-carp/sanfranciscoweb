@@ -223,6 +223,44 @@
     }
 
 
+    .review-editorial-actions {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid #ddd;
+    }
+
+    .review-editorial-actions label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .review-editorial-actions textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 10px 12px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      font: inherit;
+      resize: vertical;
+    }
+
+    .review-editorial-actions .review-actions {
+      margin-top: 12px;
+    }
+
+    #return-article-button {
+      background: #fff3cd;
+      border: 1px solid #937126;
+      color: #5b4209;
+    }
+
+    #delete-article-button {
+      background: white;
+      border: 1px solid #9a2929;
+      color: #842020;
+    }
+
     @media (max-width: 600px) {
 
       .review-page {
@@ -346,6 +384,15 @@
 
     </div>
 
+
+    <form class="review-editorial-actions" id="editorial-actions" hidden>
+      <label for="return-reason">Motivo de la devolución (opcional)</label>
+      <textarea id="return-reason" maxlength="1000" rows="3"></textarea>
+      <div class="review-actions">
+        <button type="submit" id="return-article-button">Devolver para corregir</button>
+        <button type="button" id="delete-article-button">Eliminar artículo</button>
+      </div>
+    </form>
 
   </main>
 

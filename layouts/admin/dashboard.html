@@ -61,7 +61,7 @@
 
     <div class="dashboard-header">
 
-      <h1>
+      <h1 id="dashboard-title">
         Panel de administración
       </h1>
 
@@ -76,6 +76,7 @@
     <div class="dashboard-actions">
 
       <a
+        id="create-article"
         href="/admin/editor/"
         class="dashboard-button"
       >
@@ -89,13 +90,14 @@
       class="dashboard-section"
     >
 
-      <h2>
+      <h2 id="articles-heading">
         Artículos pendientes de revisión
       </h2>
 
 
       <div
         id="articles-list"
+        aria-live="polite"
       >
 
         <div class="empty-message">

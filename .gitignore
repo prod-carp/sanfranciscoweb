@@ -81,6 +81,7 @@ Thumbs.db
 static/screenshot.png
 static/history/
 public/
+resources/_gen/
 
 # Privado
 data/eventos.json

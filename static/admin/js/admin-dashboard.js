@@ -45,6 +45,18 @@ const userEmailElement = document.getElementById("user-email");
 const userRoleElement = document.getElementById("user-role");
 const logoutButton = document.getElementById("logout-button");
 const articlesList = document.getElementById("articles-list");
+const dashboardTitle = document.getElementById("dashboard-title");
+const articlesHeading = document.getElementById("articles-heading");
+const createArticleLink = document.getElementById("create-article");
+
+const submissionStatuses = new Map([
+  ["pending", { label: "Pendiente de revisión", tone: "amber" }],
+  ["publishing", { label: "Preparando la publicación", tone: "amber" }],
+  ["approved", { label: "Aprobado, pendiente de publicación", tone: "green" }],
+  ["published", { label: "Publicación confirmada", tone: "green" }],
+  ["rejected", { label: "Devuelto para corregir", tone: "red" }]
+]);
+const unknownSubmissionStatus = { label: "Estado no disponible", tone: "amber" };
 
 
 // ==========================================================
@@ -79,12 +91,16 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+function escapeAttribute(text) {
+  return escapeHtml(text).replaceAll('"', "&quot;");
+}
+
 
 // ==========================================================
-// CARGAR ARTÍCULOS PENDIENTES
+// CARGAR ARTÍCULOS
 // ==========================================================
 
-async function loadPendingArticles(user) {
+async function loadArticles(user, own = false) {
   articlesList.innerHTML = `
     <div class="empty-message">
       Cargando artículos...
@@ -95,9 +111,10 @@ async function loadPendingArticles(user) {
     const idToken = await user.getIdToken(true);
 
     const response = await apiFetch(
-      "/api/admin/articles",
+      own ? "/api/articles/mine" : "/api/admin/articles",
       {
         method: "GET",
+        cache: "no-store",
         headers: {
           "Authorization": `Bearer ${idToken}`
         }
@@ -121,11 +138,18 @@ async function loadPendingArticles(user) {
       );
     }
 
-    renderArticles(result.articles || []);
+    if (auth.currentUser?.uid !== user.uid) return;
+    const articles = result.articles || [];
+    if (own) {
+      renderOwnSubmissions(articles);
+    } else {
+      renderArticles(articles);
+    }
 
   } catch (error) {
     console.error("Error cargando artículos:", error);
 
+    if (auth.currentUser?.uid !== user.uid) return;
     articlesList.innerHTML = `
       <div class="error-message">
         ${escapeHtml(error.message)}
@@ -138,6 +162,38 @@ async function loadPendingArticles(user) {
 // ==========================================================
 // MOSTRAR ARTÍCULOS
 // ==========================================================
+
+function renderOwnSubmissions(articles) {
+  if (!articles.length) {
+    articlesList.innerHTML = '<div class="empty-message">Todavía no has enviado ningún artículo.</div>';
+    return;
+  }
+
+  articlesList.innerHTML = articles.map(article => {
+    const status = submissionStatuses.get(article.status) ?? unknownSubmissionStatus;
+    const published = article.published_at
+      ? `<div class="article-meta">Confirmado el ${escapeHtml(formatDate(article.published_at))}</div>`
+      : "";
+    const correction = article.status === "rejected" ? `
+      ${article.rejection_reason
+        ? `<p class="article-meta correction-reason"><strong>Motivo de la devolución</strong><br>${escapeHtml(article.rejection_reason)}</p>`
+        : ""}
+      <div class="article-actions">
+        <a class="review-button" href="/admin/editor/?corregir=${encodeURIComponent(article.id)}">Editar artículo</a>
+      </div>
+    ` : "";
+
+    return `
+      <article class="article-card">
+        <h3 class="article-title">${escapeHtml(article.title)}</h3>
+        <div class="article-meta">Enviado el ${escapeHtml(formatDate(article.submitted_at))}</div>
+        ${published}
+        <span class="article-status submission-status" data-tone="${status.tone}">${status.label}</span>
+        ${correction}
+      </article>
+    `;
+  }).join("");
+}
 
 function renderArticles(articles) {
   if (!articles.length) {
@@ -201,7 +257,7 @@ function renderArticles(articles) {
 
           <button
             class="review-button"
-            data-id="${escapeHtml(article.id)}"
+            data-id="${escapeAttribute(article.id)}"
             type="button"
           >
             Revisar
@@ -209,8 +265,9 @@ function renderArticles(articles) {
 
           <button
             class="delete-button"
-            data-id="${escapeHtml(article.id)}"
-            data-title="${escapeHtml(article.title)}"
+            data-id="${escapeAttribute(article.id)}"
+            data-title="${escapeAttribute(article.title)}"
+            data-revision="${escapeAttribute(article.updated_at)}"
             type="button"
           >
             Eliminar
@@ -279,7 +336,8 @@ function renderArticles(articles) {
           {
             method: "DELETE",
             headers: {
-              "Authorization": `Bearer ${idToken}`
+              "Authorization": `Bearer ${idToken}`,
+              ...(button.dataset.revision ? { "X-Article-Revision": button.dataset.revision } : {})
             }
           }
         );
@@ -307,7 +365,7 @@ function renderArticles(articles) {
 
         // Recargar la lista tras el borrado.
         if (auth.currentUser) {
-          await loadPendingArticles(auth.currentUser);
+          await loadArticles(auth.currentUser);
         }
 
       } catch (error) {
@@ -332,6 +390,8 @@ function renderArticles(articles) {
 
 onAuthStateChanged(auth, async user => {
   if (!user) {
+    dashboardPage.style.display = "none";
+    articlesList.replaceChildren();
     window.location.replace("/admin/login/");
     return;
   }
@@ -341,27 +401,16 @@ onAuthStateChanged(auth, async user => {
     .toLowerCase();
 
   const role = getUserRole(email);
-  const roleName = getRoleName(role);
+  const own = role === "group";
 
-
-  // --------------------------------------------------------
-  // SOLO ADMINISTRADOR O PREFERENTE
-  // --------------------------------------------------------
-
-  if (role !== "admin" && role !== "preferred") {
-    alert(
-      "No tienes permisos para acceder al panel de administración."
-    );
-
-    window.location.replace("/admin/editor/");
-    return;
-  }
-
+  dashboardTitle.textContent = own ? "Panel del colaborador" : "Panel de administración";
+  articlesHeading.textContent = own ? "Mis artículos enviados" : "Artículos pendientes de revisión";
+  createArticleLink.textContent = own ? "Crear artículo" : "✏️ Escribir artículo";
   userEmailElement.textContent = email;
-  userRoleElement.textContent = roleName;
+  userRoleElement.textContent = getRoleName(role);
   dashboardPage.style.display = "block";
 
-  await loadPendingArticles(user);
+  await loadArticles(user, own);
 });
 
 

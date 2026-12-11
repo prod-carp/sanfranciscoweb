@@ -12,7 +12,7 @@ tags = []
 
 El próximo **domingo 13 de diciembre de 2026, a las 17:30 horas, en la parroquia de San Juan Bautista de Fuenlabrada (calle Cuzco, 15)**, tendrá lugar la presentación del libro *La Madre: la gran novela de María de Nazaret*, del periodista, escritor y director de cine José María Zavala.
 
-Durante el encuentro, Yolanda Méndez, directora de la revista *Huellas*, conversará con el autor sobre esta nueva obra, sus fuentes de inspiración, el proceso de documentación y los mensajes espirituales que encierra una novela dedicada a una de las figuras más importantes de la historia del cristianismo.
+Durante el encuentro, Yolanda Menéndez, directora de la revista *Huellas*, conversará con el autor sobre esta nueva obra, sus fuentes de inspiración, el proceso de documentación y los mensajes espirituales que encierra una novela dedicada a una de las figuras más importantes de la historia del cristianismo.
 
 Esta presentación, en pleno tiempo de Adviento, constituye una magnífica oportunidad para acercarnos a María y profundizar en el significado de su maternidad, su fe y su entrega incondicional a Dios.
 
@@ -22,7 +22,7 @@ Estamos acostumbrados a contemplar a la Virgen María en imágenes, pinturas y e
 
 Con *La Madre*, publicada en noviembre de 2026 por Ediciones B, José María Zavala propone un viaje literario al encuentro de una María cercana, profundamente humana y, al mismo tiempo, entregada al misterio de Dios.
 
-El autor nos invita a descubrir a una niña que juega y aprende, a una joven que afronta decisiones trascendentales, a una madre que cuida de su hijo y a una mujer que experimenta el sufrimiento sin perder la esperanza.
+El autor nos invita a descubrir a una niña que juega y aprende, a una joven que afronta decisiones trascendentales, a una madre que cuida de su hijo y a una mujer que experimenta [el sufrimiento](/noticias/formacion/2026-07-09-por-que-dios-permite-el/) sin perder la esperanza.
 
 Una santidad que lleva la humanidad a su plenitud.
 
@@ -46,7 +46,7 @@ Uno de los aspectos más interesantes de *La Madre* es el trabajo de documentaci
 
 Además de los Evangelios y las fuentes históricas del siglo I, Zavala ha recurrido especialmente a los escritos relacionados con dos grandes figuras de la mística católica:
 
-- **La beata Ana Catalina Emmerick (1774-1824)**, religiosa agustina alemana, beatificada por san Juan Pablo II en 2004. Las narraciones de sus visiones, recogidas por Clemente Brentano, ofrecen numerosas descripciones sobre la vida de María y de Jesús.
+- **La beata Ana Catalina Emmerick (1774-1824)**, religiosa agustina alemana, beatificada por san [Juan Pablo II](/noticias/santoral/10-22-San-Juan-Pablo-II/) en 2004. Las narraciones de sus visiones, recogidas por Clemente Brentano, ofrecen numerosas descripciones sobre la vida de María y de Jesús.
 - **La venerable María de Jesús de Ágreda (1602-1665)**, religiosa concepcionista franciscana española, autora de *Mística ciudad de Dios*, una extensa obra dedicada a la vida de la Virgen María y su participación en la historia de la salvación.
 
 Estas fuentes han permitido al escritor recrear episodios de la vida de María sobre los que los Evangelios guardan silencio o apenas ofrecen detalles.
@@ -59,7 +59,7 @@ Aunque María es la gran protagonista del libro, su mensaje trasciende la propia
 
 El autor ha definido su obra como una novela sobre el perdón.
 
-¿Cómo pudo María perdonar a quienes condenaron, humillaron y crucificaron a su hijo? ¿Cómo es posible mantener la esperanza cuando todo parece perdido? ¿Cómo amar a quienes nos han causado un profundo sufrimiento?
+¿Cómo pudo María perdonar a quienes condenaron, humillaron y crucificaron a su hijo? ¿Cómo es posible [mantener la esperanza](/noticias/gen/esperanza-y-paciencia-aprender-a-esperar-en-dios/) cuando todo parece perdido? ¿Cómo amar a quienes nos han causado un profundo sufrimiento?
 
 Son preguntas que también interpelan al lector de nuestros días.
 
@@ -73,7 +73,7 @@ Otro de los grandes temas de la novela es la maternidad.
 
 María experimenta la alegría de ver crecer a Jesús, pero también la dificultad de comprender algunos acontecimientos y aceptar que su hijo tiene una misión que va más allá de la vida familiar.
 
-La figura de María nos muestra, además, que la fe no nos garantiza una existencia libre de sufrimientos. Ella, llena de gracia, también conoció la incertidumbre, las dificultades y el dolor, pero mantenido su confianza en Dios.
+La figura de María nos muestra, además, que la fe no nos garantiza una existencia libre de sufrimientos. Ella, llena de gracia, también conoció [la incertidumbre](/noticias/gen/santa-clara-confiar-en-dios-desde-la-humildad/), las dificultades y el dolor, pero mantenido su confianza en Dios.
 
 ## El sí de María: una respuesta para toda la vida
 
@@ -105,7 +105,7 @@ Nacido en Madrid en 1962, José María Zavala es periodista, escritor, investiga
 
 Entre sus trabajos destacan *El secreto mejor guardado de Fátima*, *Los Doce*, *Últimas noticias de Jesús*, *El enigma Wojtyla* y *El Profeta*.
 
-También ha dirigido películas y documentales de temática religiosa, como *El misterio del Padre Pío*, *Renacidos* y *Wojtyla. La investigación*.
+También ha dirigido películas y documentales de temática religiosa, como *El misterio del [Padre Pío](/noticias/santoral/09-23-san-pío-de-pietrelcina/)*, *Renacidos* y *Wojtyla. La investigación*.
 
 Su propia experiencia de conversión, que atribuye a la intercesión de san Pío de Pietrelcina, ha marcado profundamente su trayectoria personal y profesional.
 
@@ -117,7 +117,7 @@ La presentación de esta novela tendrá lugar en el tercer domingo de Adviento, 
 
 María ocupa un lugar privilegiado durante este tiempo litúrgico. Ella es la mujer de la espera, del silencio, de la esperanza y de la confianza en las promesas de Dios.
 
-También san Francisco de Asís profesó un profundo amor a la Virgen, a quien dedicó su hermoso *Saludo a la Bienaventurada Virgen María*, reconociéndola como morada del Señor y ejemplo de entrega.
+También [san Francisco de Asís](/sanfrancisco.html) profesó un profundo amor a la Virgen, a quien dedicó su hermoso *Saludo a la Bienaventurada Virgen María*, reconociéndola como morada del Señor y ejemplo de entrega.
 
 Acercarnos a María durante el Adviento significa aprender de ella a preparar nuestro corazón para recibir a Cristo. Significa descubrir que Dios también puede hacerse presente en la sencillez de nuestra vida cotidiana, en nuestras familias, en nuestras preocupaciones y en nuestros pequeños gestos de amor.
 
@@ -131,7 +131,7 @@ Por eso, este encuentro literario puede convertirse también en una oportunidad 
 - **Hora:** 17:30 horas.
 - **Lugar:** parroquia de San Juan Bautista de Fuenlabrada.
 - **Dirección:** calle Cuzco, 15, Fuenlabrada (Madrid).
-- **Entrevistadora:** Yolanda Méndez, directora de la revista *Huellas*.
+- **Entrevistadora:** Yolanda Menéndez, directora de la revista *Huellas*.
 - **Editorial:** Ediciones B.
 
 Desde nuestra parroquia de San Francisco y Santa Clara de Asís os animamos a acercarnos un poco más al corazón de aquella mujer cuyo sí a Dios cambió para siempre la historia de la humanidad.

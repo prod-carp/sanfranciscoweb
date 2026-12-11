@@ -1,4 +1,6 @@
 import { apiFetch, expectedEnvironment } from "./backend.js";
+import { articleToForm } from "./article-form.js";
+import { setupImageLibrary } from "./image-library.js";
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 
@@ -48,6 +50,9 @@ const discardDraftButton = document.getElementById("discard-draft-button");
 const draftStatus = document.getElementById("draft-status");
 const submitButton = document.getElementById("submit-button");
 const editorMain = document.querySelector("main.admin-container");
+const correctionId = new URLSearchParams(window.location.search).get("corregir") || null;
+const correctionNotice = document.getElementById("correction-notice");
+const correctionReason = document.getElementById("correction-reason");
 const imageSource = document.getElementById("image-source");
 const internalUrl = document.getElementById("internal-url");
 const internalStatus = document.getElementById("internal-status");
@@ -101,12 +106,18 @@ async function checkInternalImage() {
 imageSource.addEventListener("change", showImageMode);
 internalUrl.addEventListener("input", invalidateInternalImage);
 document.getElementById("check-image").addEventListener("click", checkInternalImage);
+setupImageLibrary(path => {
+  internalUrl.value = path;
+  internalUrl.dispatchEvent(new Event("input", { bubbles: true }));
+  void checkInternalImage();
+});
 
 let draftRevision = null;
 let draftDirty = false;
 let draftVersionKnown = false;
 let draftBusy = false;
 let pendingArticle = null;
+let retainedCorrectionImage = null;
 
 async function requestDraft(user, method, data) {
   const headers = { Authorization: `Bearer ${await user.getIdToken()}` };
@@ -139,11 +150,23 @@ function readReviewSession(user) {
     }
     if (data?.ownerUid !== user.uid) {
       sessionStorage.removeItem(key);
-    } else {
+    } else if ((data.correction ? data.id : null) === correctionId) {
       review ??= data;
     }
   }
   return review;
+}
+
+async function loadCorrection(user) {
+  const response = await apiFetch(`/api/articles/mine/${encodeURIComponent(correctionId)}`, {
+    cache: "no-store",
+    headers: { Authorization: `Bearer ${await user.getIdToken()}` }
+  });
+  const result = await response.json();
+  if (!response.ok || !result.success) {
+    throw new Error(result.error || "No se ha podido abrir el artículo devuelto.");
+  }
+  return { ...articleToForm(result.article), ownerUid: user.uid, correction: true, editingExistingArticle: true };
 }
 
 function updateDraftControls() {
@@ -158,14 +181,22 @@ async function initializeDraft(user) {
   draftVersionKnown = false;
   draftRevision = null;
   draftDirty = false;
+  retainedCorrectionImage = null;
   try {
-    const review = readReviewSession(user);
+    const stored = readReviewSession(user);
+    const correction = correctionId ? await loadCorrection(user) : null;
+    const review = correction && stored?.revision === correction.revision ? stored : correction || stored;
     pendingArticle = review?.id ? review : null;
     if (review) {
       if (!await restaurarFormulario(review, user)) throw new Error("No se pudo restaurar la revisión.");
-      mostrarMensajeRestauracion();
+      if (correction) {
+        correctionReason.textContent = correction.rejectionReason || "Ya puedes corregir y reenviar el artículo.";
+        correctionNotice.hidden = false;
+      } else {
+        mostrarMensajeRestauracion();
+      }
       draftRevision = review.draftRevision ?? null;
-      draftDirty = true;
+      draftDirty = Boolean(stored && review === stored);
     } else {
       draftStatus.textContent = "Buscando borrador…";
       const saved = await requestDraft(user, "GET");
@@ -177,6 +208,11 @@ async function initializeDraft(user) {
     }
     draftVersionKnown = !pendingArticle;
   } catch (error) {
+    if (correctionId) {
+      alert(error.message);
+      window.location.replace("/admin/dashboard/");
+      return;
+    }
     draftStatus.textContent = `No se pudo recuperar el borrador. ${error.message}`;
   } finally {
     editorMain.inert = false;
@@ -247,30 +283,16 @@ window.addEventListener("beforeunload", (event) => {
 });
 
 
-// ==========================================================
-// OBTENER ID DEL ARTÍCULO QUE ESTAMOS MODIFICANDO
-// ==========================================================
-
-function getEditingArticleId() {
-  try {
-    const data = JSON.parse(sessionStorage.getItem("editing-article") || "{}");
-    return data.id || null;
-  } catch (error) {
-    console.warn("No se pudo obtener el ID del artículo:", error);
-    return null;
-  }
-}
-
 // CARGAR IMAGEN EXISTENTE DESDE R2
-async function cargarImagenExistenteDesdeR2(user, imageKey) {
-  const articleId = getEditingArticleId();
-  if (!user || !imageKey || !articleId) {
+async function cargarImagenExistenteDesdeR2(user, data) {
+  if (!user || !data.imageKey || !data.id) {
     console.warn("Faltan datos para cargar la imagen de R2.");
     return null;
   }
   try {
     const token = await user.getIdToken(true);
-    const response = await apiFetch(`/api/admin/articles/${encodeURIComponent(articleId)}/image`, {
+    const path = data.correction ? "/api/articles/mine" : "/api/admin/articles";
+    const response = await apiFetch(`${path}/${encodeURIComponent(data.id)}/image`, {
       method: "GET",
       headers: { "Authorization": `Bearer ${token}` }
     });
@@ -626,9 +648,10 @@ if (imageSource.value === "internal") {
   console.log("🖼️ Cargando imagen existente desde R2...");
   
   if (user) {
-    const existingImageBlob = await cargarImagenExistenteDesdeR2(user, data.imageKey);
+    const existingImageBlob = await cargarImagenExistenteDesdeR2(user, data);
     if (existingImageBlob) {
       croppedImageBlob = existingImageBlob;
+      if (data.correction) retainedCorrectionImage = existingImageBlob;
       const imageUrl = URL.createObjectURL(existingImageBlob);
       const previewImage = document.getElementById("preview-image");
       const imagePreview = document.getElementById("image-preview");
@@ -850,7 +873,7 @@ function updateContentCounter(
 
 
   contentCounter.textContent =
-    `${length.toLocaleString("es-ES")} / 10.000 · mínimo 300`;
+    `${length.toLocaleString("es-ES")} / 13.000 · mínimo 300`;
 
 
   // --------------------------------------------------------
@@ -2491,12 +2514,16 @@ if (contentText.length > 13000) return alert("El contenido supera el máximo per
 
 const editingArticleId = pendingArticle?.id ?? null;
 const editingImageKey = pendingArticle?.imageKey ?? null;
+const retainImage = imageSource.value === "upload" && croppedImageBlob && croppedImageBlob === retainedCorrectionImage;
 
 const reviewData = {
   ...collectDraftForm(imagePreview),
+  ...(retainImage ? { image: null, previewUrl: imagePreview } : {}),
   title, subtitle, category, publicationDate,
   id: editingArticleId,
   editingExistingArticle: Boolean(editingArticleId),
+  revision: pendingArticle?.revision,
+  correction: Boolean(pendingArticle?.correction),
   imageKey: editingImageKey,
   ownerUid: auth.currentUser?.uid,
   draftRevision: editingArticleId ? null : draftRevision

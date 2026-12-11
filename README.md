@@ -59,4 +59,8 @@ El Worker es un repositorio Git independiente bajo `sanfrancisco-noticias/`. Los
 
 Cuando se autorice el despliegue, desde el repositorio del Worker revisa las migraciones pendientes con `npx wrangler d1 migrations list DB --remote` y aplícalas con `npx wrangler d1 migrations apply DB --remote`. La primera migración crea la tabla de borradores de manera idempotente. Despliega después el Worker con `npx wrangler deploy` y publica los cambios de la web y del flujo de GitHub Actions en la misma entrega. Comprueba una noticia de cada modalidad antes de continuar con la operación editorial habitual.
 
-La futura biblioteca podrá entregar una ruta al mismo endpoint de comprobación y utilizar `imageSource: "internal"`, `imageUrl` e `imageAlt`. La normalización y la comprobación de recursos se concentran en `src/internal-image.js`.
+### Galería de imágenes del editor
+
+En **Usar imagen existente**, abre **Galería de imágenes**, elige una carpeta y pulsa una miniatura para verla ampliada. **Usar esta imagen** pasa su ruta al mismo validador que utiliza el campo de dirección manual.
+
+Hugo genera el catálogo y las miniaturas WebP a partir de los JPG, PNG y WebP de `static/assets/images/` y sus subcarpetas. El navegador pide el catálogo al abrir la galería y solo carga las miniaturas de la página visible, con hasta 12 por página. La noticia referencia el original. Los archivos que se añadan a esas carpetas estarán disponibles tras el siguiente despliegue de la web. El despliegue de la galería usa el Worker existente.
