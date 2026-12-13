@@ -301,9 +301,7 @@ ENLACES_INTERNOS = {
     "san Francisco Javier": "/noticias/santoral/12-03-San-Francisco-Javier/",
     "San Ambrosio": "/noticias/santoral/12-07-San-Ambrosio/",
     "Inmaculada Concepción": "/noticias/santoral/12-08-Inmaculada-Concepcion/",
-
-    # santoral\12-14-San-Juan-de-la-Cruz.md
-    # "PALABRA CLAVE": "/noticias/santoral/12-14-San-Juan-de-la-Cruz/",
+    "san Juan de la Cruz": "/noticias/santoral/12-14-San-Juan-de-la-Cruz/",
 
     # santoral\12-25-Navidad.md
     # "PALABRA CLAVE": "/noticias/santoral/12-25-Navidad/",

@@ -12,6 +12,7 @@ import {
 
 import {
   getUserRole,
+  canManagePosters,
   getRoleName
 } from "./permissions.js";
 
@@ -41,6 +42,8 @@ const auth = getAuth(app);
 // ==========================================================
 
 const dashboardPage = document.getElementById("dashboard-page");
+const openPosters = document.getElementById("open-posters");
+let deactivatePosters = () => {};
 const userEmailElement = document.getElementById("user-email");
 const userRoleElement = document.getElementById("user-role");
 const logoutButton = document.getElementById("logout-button");
@@ -252,6 +255,7 @@ function renderArticles(articles) {
         <span class="article-status">
           🟠 Pendiente
         </span>
+        ${article.id.startsWith("poster-") ? "<p>Generado desde cartel mediante IA</p>" : ""}
 
         <div class="article-actions">
 
@@ -284,7 +288,7 @@ function renderArticles(articles) {
   // BOTÓN REVISAR
   // --------------------------------------------------------
 
-  document.querySelectorAll(".review-button").forEach(button => {
+  articlesList.querySelectorAll(".review-button").forEach(button => {
     button.addEventListener("click", () => {
       const id = button.dataset.id;
 
@@ -299,7 +303,7 @@ function renderArticles(articles) {
   // BOTÓN ELIMINAR
   // --------------------------------------------------------
 
-  document.querySelectorAll(".delete-button").forEach(button => {
+  articlesList.querySelectorAll(".delete-button").forEach(button => {
     button.addEventListener("click", async () => {
       const id = button.dataset.id;
       const title = button.dataset.title || "este artículo";
@@ -389,6 +393,10 @@ function renderArticles(articles) {
 // ==========================================================
 
 onAuthStateChanged(auth, async user => {
+  deactivatePosters();
+  openPosters.hidden = true;
+  document.getElementById("poster-panel").hidden = true;
+  openPosters.setAttribute("aria-expanded", "false");
   if (!user) {
     dashboardPage.style.display = "none";
     articlesList.replaceChildren();
@@ -409,6 +417,15 @@ onAuthStateChanged(auth, async user => {
   userEmailElement.textContent = email;
   userRoleElement.textContent = getRoleName(role);
   dashboardPage.style.display = "block";
+
+  if (canManagePosters(user)) {
+    import("./posters.js").then(({ activatePosters }) => {
+      if (auth.currentUser === user) {
+        deactivatePosters = activatePosters(user, () => loadArticles(user));
+        openPosters.hidden = false;
+      }
+    }).catch(error => console.error("No se pudo cargar el módulo de carteles:", error.message));
+  }
 
   await loadArticles(user, own);
 });

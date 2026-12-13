@@ -265,6 +265,11 @@ if (article.image_source !== "internal" && article.image_key) {
       canReturn: result.canReturn === true
     };
 
+    if (result.poster) {
+      const { showPosterReview } = await import("./poster-review.js");
+      showPosterReview(user, result.poster, article.updated_at);
+    }
+
 
     // ------------------------------------------------------
     // MOSTRAR

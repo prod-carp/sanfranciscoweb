@@ -1,0 +1,106 @@
+.dashboard-button[hidden],
+.poster-panel [hidden],
+.poster-review [hidden] {
+  display: none;
+}
+
+.poster-panel fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.poster-fields,
+.poster-review-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.poster-panel label,
+.poster-review label {
+  display: grid;
+  gap: .4rem;
+  margin-bottom: .75rem;
+}
+
+.poster-panel input:not([type="checkbox"]),
+.poster-panel select,
+.poster-panel textarea,
+.poster-review textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.6rem;
+  padding: .5rem;
+  font: inherit;
+}
+
+.poster-panel label.poster-check {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.poster-panel figure,
+.poster-review figure {
+  margin: .75rem 0;
+  max-width: 100%;
+}
+
+.poster-panel img,
+.poster-review img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 28rem;
+  object-fit: contain;
+}
+
+.poster-panel button.review-button,
+.poster-review button.review-button {
+  cursor: pointer;
+  min-height: 2.75rem;
+}
+
+.poster-list-heading,
+.poster-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.poster-list-heading {
+  justify-content: space-between;
+}
+
+.poster-row {
+  border-top: 1px solid #d6d6d6;
+  padding: 1rem 0;
+  overflow-wrap: anywhere;
+}
+
+.poster-row h4,
+.poster-row p {
+  margin: 0 0 .45rem;
+}
+
+.poster-panel #poster-confirmation,
+.poster-review {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #d6d6d6;
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+}
+
+.poster-review dl {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 3fr;
+  gap: .5rem;
+}
+
+.poster-review dd {
+  margin: 0;
+  white-space: pre-wrap;
+}

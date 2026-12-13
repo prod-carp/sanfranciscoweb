@@ -12,6 +12,7 @@
   </title>
 
   <link rel="stylesheet" href="/admin/editor/editor.css">
+  <link rel="stylesheet" href="/admin/editor/posters.css">
 
 </head>
 
@@ -83,7 +84,86 @@
         ✏️ Escribir artículo
       </a>
 
+      <button id="open-posters" class="dashboard-button" type="button" aria-controls="poster-panel" aria-expanded="false" hidden>
+        Subir cartel
+      </button>
+
     </div>
+
+    <section id="poster-panel" class="dashboard-section poster-panel" hidden aria-labelledby="poster-heading">
+      <h2 id="poster-heading" tabindex="-1">Subir cartel</h2>
+      <form id="poster-form">
+        <fieldset id="poster-fields" disabled>
+          <div class="poster-fields">
+            <label>Imagen (JPEG, PNG o WebP)
+              <input name="original" type="file" accept="image/jpeg,image/png,image/webp,.jpeg,.jpg,.png,.webp" required>
+            </label>
+            <label>Nombre
+              <input name="name" maxlength="100" type="text" required>
+            </label>
+            <label>Tipo de cartel
+              <select name="type">
+                <option value="FIX">Fijo</option>
+                <option value="TEMP">Temporal</option>
+                <option value="ROT">Rotatorio</option>
+              </select>
+            </label>
+            <label data-poster-position>Posición
+              <select name="position" required></select>
+            </label>
+            <label data-poster-expiration hidden>Fecha de caducidad
+              <input name="expiresOn" type="date" disabled>
+            </label>
+          </div>
+          <figure id="poster-preview" hidden>
+            <img alt="Previsualización del cartel optimizado">
+            <figcaption></figcaption>
+          </figure>
+          <label class="poster-check"><input name="generate" type="checkbox"> Generar artículo con IA</label>
+          <label id="poster-instructions" hidden>Indicaciones para la IA
+            <textarea name="instructions" maxlength="2000" rows="3" disabled></textarea>
+          </label>
+          <button type="submit" class="review-button">Preparar subida</button>
+        </fieldset>
+      </form>
+      <div id="poster-confirmation" hidden>
+        <p>Nombre del archivo <strong id="poster-filename"></strong></p>
+        <button id="confirm-poster" class="review-button" type="button">Confirmar subida</button>
+        <button id="cancel-poster" class="review-button" type="button">Cancelar confirmación</button>
+      </div>
+      <p id="poster-feedback" role="status" aria-live="polite"></p>
+      <div class="poster-list-heading">
+        <h3>Carteles gestionados</h3>
+        <button id="refresh-posters" class="review-button" type="button">Actualizar estados</button>
+      </div>
+      <div id="poster-list"></div>
+      <dialog id="poster-edit" class="poster-panel" aria-labelledby="poster-edit-heading">
+        <form id="poster-edit-form">
+          <h3 id="poster-edit-heading">Editar cartel</h3>
+          <fieldset>
+            <label>Nombre
+              <input name="name" maxlength="100" type="text" required>
+            </label>
+            <label>Tipo de cartel
+              <select name="type">
+                <option value="FIX">Fijo</option>
+                <option value="TEMP">Temporal</option>
+                <option value="ROT">Rotatorio</option>
+              </select>
+            </label>
+            <label data-poster-position>Posición
+              <select name="position" required></select>
+            </label>
+            <label data-poster-expiration hidden>Fecha de caducidad
+              <input name="expiresOn" type="date" disabled>
+            </label>
+            <button type="submit" class="review-button">Crear PR de cambio</button>
+            <button id="cancel-poster-edit" class="review-button" type="button">Cancelar</button>
+          </fieldset>
+          <p id="poster-edit-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </dialog>
+    </section>
 
 
     <section

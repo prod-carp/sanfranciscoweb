@@ -210,7 +210,15 @@ function getRoleName(role) {
 // 7. EXPORTAR
 // ----------------------------------------------------------
 
+function canManagePosters(user) {
+  const email = (user.email || "").trim().toLowerCase();
+  const role = getUserRole(email);
+  return ["blog@sanfranciscoysantaclara.es", "parroco@sanfranciscoysantaclara.es"].includes(email) ||
+    (user.emailVerified && email.endsWith("@sanfranciscoysantaclara.es") && (role === "admin" || role === "preferred"));
+}
+
 export {
+  canManagePosters,
   getUserRole,
   getPermissionsForRole,
   getRoleName,

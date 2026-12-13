@@ -8,6 +8,7 @@
   <meta name="robots" content="noindex,follow">
 
   <title>Revisar noticia · Administración</title>
+  <link rel="stylesheet" href="/admin/editor/posters.css">
 
   <link
     rel="stylesheet"
@@ -322,6 +323,32 @@
     <!-- =================================================
          ARTÍCULO
          ================================================= -->
+
+    <aside id="poster-review" class="poster-review" aria-labelledby="poster-review-heading" hidden>
+      <h2 id="poster-review-heading">Generado desde cartel mediante IA</h2>
+      <p id="poster-review-source"></p>
+      <div class="poster-review-images">
+        <figure id="poster-original" hidden>
+          <a target="_blank" rel="noopener"><img alt="Cartel original"></a>
+          <figcaption>Cartel original</figcaption>
+        </figure>
+        <figure id="poster-optimized" hidden>
+          <a target="_blank" rel="noopener"><img alt="Cartel WebP optimizado"></a>
+          <figcaption>Cartel optimizado</figcaption>
+        </figure>
+      </div>
+      <details>
+        <summary>Datos extraídos y advertencias</summary>
+        <dl id="poster-extracted"></dl>
+      </details>
+      <form id="regenerate-poster" hidden>
+        <label>Indicaciones para la regeneración
+          <textarea name="instructions" maxlength="2000" rows="3"></textarea>
+        </label>
+        <button type="submit" class="review-button">Regenerar artículo</button>
+      </form>
+      <p id="poster-review-status" role="status" aria-live="polite"></p>
+    </aside>
 
     <article class="review-article">
 

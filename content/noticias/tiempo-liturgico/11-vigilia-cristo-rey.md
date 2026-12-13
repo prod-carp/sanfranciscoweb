@@ -99,7 +99,7 @@ Allí, donde tantas personas acuden para confiar sus preocupaciones al Sagrado C
 
 Santa Maravillas de Jesús nació en Madrid en 1891. Desde muy joven sintió una profunda llamada a entregarse completamente a Dios, y encontró en la espiritualidad del Carmelo el camino para responder a ese amor.
 
-Ingresó en el monasterio carmelita de El Escorial en 1919, siguiendo las huellas de [santa Teresa de Jesús](/noticias/santoral/10-15-Santa-Teresa-de-Jesús/) y san Juan de la Cruz.
+Ingresó en el monasterio carmelita de El Escorial en 1919, siguiendo las huellas de [santa Teresa de Jesús](/noticias/santoral/10-15-Santa-Teresa-de-Jesús/) y [san Juan de la Cruz](/noticias/santoral/12-14-San-Juan-de-la-Cruz/).
 
 Su vocación la llevó a descubrir la extraordinaria fecundidad de una vida escondida en Dios.
 

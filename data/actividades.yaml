@@ -217,7 +217,19 @@
   visible: true
   url: "/noticias/tiempo-liturgico/11-dia-iglesia-diocesana/"
 
+- titulo: "Santa Misa [Bendición de belenes]"
+  fecha: "2026-12-20"
+  hora: "11:00"
+  fin: "12:00"
+  visible: true
+  url: "/noticias/parroquia/12-13-bendicion-belenes/"
 
+- titulo: "Santa Misa [Bendición de belenes]"
+  fecha: "2026-12-20"
+  hora: "12:30"
+  fin: "13:30"
+  visible: true
+  url: "/noticias/parroquia/12-13-bendicion-belenes/"
 
 # ------------ACTIVIDADES MENSUALES -------------
 
