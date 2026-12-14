@@ -1,539 +1,411 @@
-name: Publicar noticias
+name: Publicar noticias y carteles
 
 on:
   schedule:
     - cron: "0 0 * * *"
-
   workflow_dispatch:
     inputs:
       verificar_pr:
-        description: 'Número de PR ya fusionado para verificar (opcional)'
+        description: "Número de PR ya fusionada para verificar (opcional)"
         required: false
         type: string
+      reenviar_confirmacion:
+        description: "Reenviar al Worker la confirmación de una noticia verificada"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: publicar-noticias-y-carteles
+  cancel-in-progress: false
 
 permissions:
-  contents: write
-  pull-requests: write
+  actions: read
+  contents: read
+  pull-requests: read
 
 jobs:
-
   publicar:
+    if: github.repository == 'prod-carp/sanfranciscoweb' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
-
-
-      # ==========================================================
-      # PROCESAR PR
-      # ==========================================================
-
       - name: Fusionar y verificar publicaciones
         env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          PUBLICATION_MERGE_TOKEN: ${{ secrets.PUBLICATION_MERGE_TOKEN }}
+          PUBLICATION_AUTHOR_IDS: ${{ vars.PUBLICATION_AUTHOR_IDS }}
           PUBLICATION_WEBHOOK_SECRET: ${{ secrets.PUBLICATION_WEBHOOK_SECRET }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: prod-carp/sanfranciscoweb
+          VERIFICAR_PR: ${{ inputs.verificar_pr }}
+          REENVIAR_CONFIRMACION: ${{ inputs.reenviar_confirmacion }}
         run: |
-
-          set -e
-          set -o pipefail
-
-          TEMP_FILE=$(mktemp)
-
-          trap 'rm -f "$TEMP_FILE"' EXIT
-
-
-          # Lee la referencia del Markdown de ese commit. La imagen puede
-          # estar ya en main o llegar dentro del mismo PR que el artículo.
-          imagen_del_markdown() {
-            gh api -H 'Accept: application/vnd.github.raw+json' \
-              "repos/$GH_REPO/contents/$1?ref=$2" |
-              python3 -c '
-          import sys, tomllib
-          from urllib.parse import quote
-          lines = sys.stdin.read().splitlines()
-          assert lines[0] == "+++"
-          image_line, = [line for line in lines[1:lines.index("+++", 1)] if line.startswith("image = ")]
-          path = tomllib.loads(image_line)["image"]
-          assert path.startswith("/") and not any(p in ("", ".", "..") for p in path[1:].split("/"))
-          assert path.lower().endswith((".webp", ".jpg", ".jpeg", ".png"))
-          print("static" + quote(path, safe="/"))
-          '
-          }
-
-          # ========================================================
-          # MODO MANUAL:
-          # verificar un PR ya fusionado
-          # ========================================================
-
-          if [ -n "${{ inputs.verificar_pr }}" ]; then
-
-            NUMBER="${{ inputs.verificar_pr }}"
-
-            echo ""
-            echo "=========================================="
-            echo "VERIFICACIÓN MANUAL"
-            echo "PR #$NUMBER"
-            echo "=========================================="
-            echo ""
-
-            STATE=$(gh pr view "$NUMBER" \
-              --repo "$GH_REPO" \
-              --json state \
-              --jq '.state')
-
-            if [ "$STATE" != "MERGED" ]; then
-
-              echo "❌ El PR #$NUMBER no está fusionado."
-              echo "Estado actual: $STATE"
-
-              exit 1
-
-            fi
-
-
-            # ------------------------------------------------------
-            # Obtener archivos del PR
-            # ------------------------------------------------------
-
-            FILES=$(gh api \
-              "repos/$GH_REPO/pulls/$NUMBER/files" \
-              --paginate \
-              --jq '.[].filename')
-
-
-            MARKDOWN_PATH=$(echo "$FILES" |
-              awk '/^content\/noticias\/.*\.md$/ {print; exit}')
-
-
-            if [ -z "$MARKDOWN_PATH" ]; then
-
-              echo "❌ No se encontró el Markdown del artículo."
-
-              exit 1
-
-            fi
-
-
-            echo "Markdown:"
-            echo "  $MARKDOWN_PATH"
-
-            echo ""
-
-
-            # ------------------------------------------------------
-            # Obtener commit de merge
-            # ------------------------------------------------------
-
-            MERGE_SHA=$(gh pr view "$NUMBER" \
-              --repo "$GH_REPO" \
-              --json mergeCommit \
-              --jq '.mergeCommit.oid')
-
-
-            if [ -z "$MERGE_SHA" ] || [ "$MERGE_SHA" = "null" ]; then
-
-              echo "❌ No se ha podido obtener el commit de merge."
-
-              exit 1
-
-            fi
-
-
-            echo "Commit de merge:"
-            echo "  $MERGE_SHA"
-
-            echo ""
-
-
-            # ------------------------------------------------------
-            # Verificar Markdown
-            # ------------------------------------------------------
-
-            if gh api \
-              "repos/$GH_REPO/contents/$MARKDOWN_PATH?ref=$MERGE_SHA" \
-              >/dev/null; then
-
-              echo "✓ Markdown localizado en main."
-
-            else
-
-              echo "❌ El Markdown NO se encuentra en main."
-
-              exit 1
-
-            fi
-
-
-            # ------------------------------------------------------
-            # Verificar imagen
-            # ------------------------------------------------------
-
-            IMAGE_PATH=$(imagen_del_markdown "$MARKDOWN_PATH" "$MERGE_SHA")
-            if gh api \
-              "repos/$GH_REPO/contents/$IMAGE_PATH?ref=$MERGE_SHA" \
-              >/dev/null; then
-
-              echo "✓ Imagen localizada en main."
-
-            else
-
-              echo "❌ La imagen NO se encuentra en main."
-
-              exit 1
-
-            fi
-
-
-            echo ""
-            echo "=========================================="
-            echo "✓ PUBLICACIÓN CONFIRMADA"
-            echo "=========================================="
-            echo ""
-
-            echo "PR: #$NUMBER"
-            echo "Commit: $MERGE_SHA"
-            echo "Markdown: OK"
-            echo "Imagen: OK"
-
-            echo ""
-
-            echo "⚠ D1 y R2 todavía NO se modifican."
-
-            exit 0
-
-          fi
-
-
-          # ========================================================
-          # MODO AUTOMÁTICO
-          # ========================================================
-
-          echo ""
-          echo "=========================================="
-          echo "BUSCANDO PR ABIERTOS"
-          echo "=========================================="
-          echo ""
-
-
-          gh pr list \
-            --repo "$GH_REPO" \
-            --state open \
-            --base main \
-            --json number,headRefName,isDraft,title \
-            --jq '.[] | [
-              .number,
-              .headRefName,
-              .isDraft,
-              .title
-            ] | @tsv' > "$TEMP_FILE"
-
-
-          if [ ! -s "$TEMP_FILE" ]; then
-
-            echo "No hay PR abiertos para publicar."
-
-            exit 0
-
-          fi
-
-
-          while IFS=$'\t' read -r NUMBER BRANCH DRAFT TITLE
-          do
-
-            echo ""
-            echo "------------------------------------------"
-            echo "PR #$NUMBER"
-            echo "Título: $TITLE"
-            echo "Rama: $BRANCH"
-            echo "------------------------------------------"
-
-
-            # ------------------------------------------------------
-            # Solo ramas noticia/*
-            # ------------------------------------------------------
-
-            if [[ "$BRANCH" != noticia/* ]]; then
-
-              echo "→ No es una rama de noticia. Se omite."
-
-              continue
-
-            fi
-
-
-            # ------------------------------------------------------
-            # No fusionar Draft
-            # ------------------------------------------------------
-
-            if [ "$DRAFT" = "true" ]; then
-
-              echo "→ El PR está marcado como Draft. Se omite."
-
-              continue
-
-            fi
-
-
-            # ------------------------------------------------------
-            # Obtener archivos ANTES del merge
-            # ------------------------------------------------------
-
-            FILES=$(gh api \
-              "repos/$GH_REPO/pulls/$NUMBER/files" \
-              --paginate \
-              --jq '.[].filename')
-
-
-            MARKDOWN_PATH=$(echo "$FILES" |
-              awk '/^content\/noticias\/.*\.md$/ {print; exit}')
-
-
-            if [ -z "$MARKDOWN_PATH" ]; then
-
-              echo "❌ No se encontró el Markdown."
-
-              continue
-
-            fi
-
-
-            echo "Markdown:"
-            echo "  $MARKDOWN_PATH"
-
-            echo ""
-
-
-            # ------------------------------------------------------
-            HEAD_SHA=$(gh pr view "$NUMBER" --repo "$GH_REPO" --json headRefOid --jq '.headRefOid')
-            if ! IMAGE_PATH=$(imagen_del_markdown "$MARKDOWN_PATH" "$HEAD_SHA") ||
-               ! gh api "repos/$GH_REPO/contents/$IMAGE_PATH?ref=$HEAD_SHA" >/dev/null; then
-              echo "La imagen referenciada no existe en el PR. Se mantiene pendiente."
-              continue
-            fi
-
-            # Comprobar mergeabilidad
-            # ------------------------------------------------------
-
-            MERGEABLE="UNKNOWN"
-
-            ATTEMPT=1
-
-
-            while [ "$ATTEMPT" -le 5 ]
-            do
-
-              echo ""
-              echo "Comprobación de mergeabilidad $ATTEMPT/5..."
-
-
-              MERGEABLE=$(gh pr view "$NUMBER" \
-                --repo "$GH_REPO" \
-                --json mergeable \
-                --jq '.mergeable')
-
-
-              echo "Estado: $MERGEABLE"
-
-
-              if [ "$MERGEABLE" != "UNKNOWN" ]; then
-
-                break
-
-              fi
-
-
-              if [ "$ATTEMPT" -lt 5 ]; then
-
-                echo "GitHub todavía está calculando..."
-                echo "Esperando 10 segundos..."
-
-                sleep 10
-
-              fi
-
-
-              ATTEMPT=$((ATTEMPT + 1))
-
-            done
-
-
-            # ------------------------------------------------------
-            # Conflicto
-            # ------------------------------------------------------
-
-            if [ "$MERGEABLE" = "CONFLICTING" ]; then
-
-              echo "⚠ El PR tiene conflictos."
-              echo "→ Se deja abierto."
-
-              continue
-
-            fi
-
-
-            # ------------------------------------------------------
-            # UNKNOWN definitivo
-            # ------------------------------------------------------
-
-            if [ "$MERGEABLE" = "UNKNOWN" ]; then
-
-              echo "⚠ GitHub no ha podido determinar la mergeabilidad."
-              echo "→ Se deja abierto."
-
-              continue
-
-            fi
-
-
-            # ------------------------------------------------------
-            # Solo fusionar MERGEABLE
-            # ------------------------------------------------------
-
-            if [ "$MERGEABLE" != "MERGEABLE" ]; then
-
-              echo "⚠ Estado no esperado: $MERGEABLE"
-              echo "→ Se deja abierto."
-
-              continue
-
-            fi
-
-
-            echo ""
-            echo "✓ PR preparado para fusionarse."
-
-
-            # ======================================================
-            # MERGE REAL
-            # ======================================================
-
-            if gh pr merge "$NUMBER" \
-              --repo "$GH_REPO" \
-              --match-head-commit "$HEAD_SHA" \
-              --merge \
-              --delete-branch; then
-
-              echo ""
-              echo "✅ PR #$NUMBER fusionado correctamente."
-
-            else
-
-              echo ""
-              echo "❌ No se ha podido fusionar el PR #$NUMBER."
-              echo "→ El PR permanecerá abierto."
-
-              continue
-
-            fi
-
-
-            # ======================================================
-            # OBTENER COMMIT DE MERGE
-            # ======================================================
-
-            MERGE_SHA=$(gh pr view "$NUMBER" \
-              --repo "$GH_REPO" \
-              --json mergeCommit \
-              --jq '.mergeCommit.oid')
-
-
-            if [ -z "$MERGE_SHA" ] || [ "$MERGE_SHA" = "null" ]; then
-
-              echo "❌ El PR se fusionó, pero no se pudo localizar el commit."
-
-              exit 1
-
-            fi
-
-
-            echo ""
-            echo "Commit de merge:"
-            echo "  $MERGE_SHA"
-
-
-            # ======================================================
-            # VERIFICAR MARKDOWN EN MAIN
-            # ======================================================
-
-            echo ""
-            echo "Verificando Markdown..."
-
-
-            if gh api \
-              "repos/$GH_REPO/contents/$MARKDOWN_PATH?ref=$MERGE_SHA" \
-              >/dev/null; then
-
-              echo "✓ Markdown localizado en main."
-
-            else
-
-              echo "❌ El Markdown NO se encuentra en main."
-
-              exit 1
-
-            fi
-
-
-            # ======================================================
-            # VERIFICAR IMAGEN EN MAIN
-            # ======================================================
-
-            echo ""
-            echo "Verificando imagen..."
-
-
-            IMAGE_PATH=$(imagen_del_markdown "$MARKDOWN_PATH" "$MERGE_SHA")
-            if gh api \
-              "repos/$GH_REPO/contents/$IMAGE_PATH?ref=$MERGE_SHA" \
-              >/dev/null; then
-
-              echo "✓ Imagen localizada en main."
-
-            else
-
-              echo "❌ La imagen NO se encuentra en main."
-
-              exit 1
-
-            fi
-
-
-            # ======================================================
-            # PUBLICACIÓN CONFIRMADA
-            # ======================================================
-
-            echo ""
-            echo "=========================================="
-            echo "✓ PUBLICACIÓN CONFIRMADA"
-            echo "=========================================="
-
-            echo ""
-            echo "PR: #$NUMBER"
-            echo "Título: $TITLE"
-            echo "Commit: $MERGE_SHA"
-            echo "Markdown: OK"
-            echo "Imagen: OK"
-
-            echo ""
-
-            echo "=========================================="
-            echo "FINALIZANDO PUBLICACIÓN EN D1 Y R2"
-            echo "=========================================="
-
-            echo ""
-            echo "→ Actualizando D1..."
-
-            curl \
-              --fail-with-body \
-              --silent \
-              --show-error \
-              --request POST \
-              "https://api.sanfranciscoysantaclara.es/api/internal/publication-confirmed" \
-              --header "Authorization: Bearer ${PUBLICATION_WEBHOOK_SECRET}" \
-              --header "Content-Type: application/json" \
-              --data "{\"prNumber\": ${NUMBER}, \"mergeCommit\": \"${MERGE_SHA}\"}"
-
-            echo ""
-            echo "✓ D1/R2 actualizados correctamente."
-
-          done < "$TEMP_FILE"
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import re
+          import sys
+          import time
+          import tomllib
+          from datetime import date
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import quote, urlencode
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+          REPO = os.environ["GH_REPO"]
+          WEBHOOK = "https://api.sanfranciscoysantaclara.es/api/internal/publication-confirmed"
+          SHA = re.compile(r"[a-f0-9]{40}")
+          POSTER_BRANCH = re.compile(r"cartel/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}-[1-9][0-9]*")
+          POSTER_ROOT = "static/carteles/"
+          POSTER_NAME = re.compile(
+              r"(?:(?:ROT-)?(?:0[1-9]|[1-9][0-9])|TEMP-(\d{4}-\d{2}-\d{2}))"
+              r"-[a-z0-9]+(?:-[a-z0-9]+)*-(\d{8})\.webp"
+          )
+
+          class PublicationError(Exception):
+              pass
+
+          class ApiError(PublicationError):
+              def __init__(self, status):
+                  self.status = status
+                  super().__init__(f"La API respondió con HTTP {status}.")
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          opener = build_opener(NoRedirect())
+
+          def request_json(url, token, method="GET", data=None):
+              payload = None if data is None else json.dumps(data).encode()
+              request = Request(url, payload, {
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+                  "User-Agent": "publicacion-parroquial",
+                  "X-GitHub-Api-Version": "2022-11-28",
+              }, method=method)
+              try:
+                  with opener.open(request, timeout=20) as response:
+                      body = response.read()
+              except HTTPError as error:
+                  raise ApiError(error.code) from None
+              except (URLError, TimeoutError, OSError):
+                  raise PublicationError("No se pudo conectar con la API.") from None
+              try:
+                  return json.loads(body) if body else None
+              except ValueError:
+                  raise PublicationError("La API devolvió una respuesta inválida.") from None
+
+          def github(path, method="GET", data=None, *, write=False, absent=False):
+              token = os.environ["PUBLICATION_MERGE_TOKEN" if write else "GH_TOKEN"]
+              try:
+                  return request_json(f"https://api.github.com/repos/{REPO}/{path}", token, method, data)
+              except ApiError as error:
+                  if absent and error.status == 404:
+                      return None
+                  raise
+
+          def pages(path, **params):
+              for page in range(1, 31):
+                  batch = github(f"{path}?{urlencode({**params, 'per_page': 100, 'page': page})}")
+                  yield from batch
+                  if len(batch) < 100:
+                      return
+              raise PublicationError("La API alcanzó el límite de paginación.")
+
+          def content(path, commit):
+              return github(f"contents/{quote(path, safe='/')}?{urlencode({'ref': commit})}", absent=True)
+
+          def file_bytes(entry):
+              if not isinstance(entry, dict) or entry.get("type") != "file" or entry.get("encoding") != "base64":
+                  raise PublicationError("GitHub no devolvió el contenido de un archivo regular.")
+              try:
+                  return base64.b64decode("".join(entry["content"].split()), validate=True)
+              except (KeyError, ValueError):
+                  raise PublicationError("El contenido del archivo no es válido.") from None
+
+          def author_ids():
+              values = re.split(r"[\s,]+", os.environ["PUBLICATION_AUTHOR_IDS"].strip())
+              if not all(re.fullmatch(r"[1-9][0-9]*", value) for value in values):
+                  raise PublicationError("Configura PUBLICATION_AUTHOR_IDS con los ID numéricos autorizados.")
+              return {int(value) for value in values}
+
+          def publication_kind(branch):
+              if branch.startswith("noticia/") and branch != "noticia/":
+                  return "noticia"
+              if POSTER_BRANCH.fullmatch(branch):
+                  return "cartel"
+              return None
+
+          def verify_origin(pr, allowed):
+              head, base = pr["head"], pr["base"]
+              kind = publication_kind(head["ref"])
+              base_repo, head_repo = base.get("repo") or {}, head.get("repo") or {}
+              if (not kind or base["ref"] != "main" or base_repo.get("full_name") != REPO
+                  or not base_repo.get("id") or head_repo.get("id") != base_repo["id"]
+                  or (pr.get("user") or {}).get("id") not in allowed):
+                  raise PublicationError("Rama, repositorio de origen o autor fuera de la publicación autorizada.")
+              if not SHA.fullmatch(head["sha"]) or not SHA.fullmatch(base["sha"]):
+                  raise PublicationError("GitHub no devolvió un HEAD y una base válidos.")
+              return kind
+
+          def news_path(files):
+              for entry in files:
+                  path = entry["filename"]
+                  if path.startswith("content/noticias/") and path.endswith(".md"):
+                      return path
+              raise PublicationError("No se encontró el Markdown del artículo.")
+
+          def verify_news(markdown, commit):
+              try:
+                  lines = file_bytes(content(markdown, commit)).decode("utf-8").splitlines()
+                  if lines[0] != "+++":
+                      raise ValueError()
+                  image_line, = [line for line in lines[1:lines.index("+++", 1)] if line.startswith("image = ")]
+                  image = tomllib.loads(image_line)["image"]
+                  if (not isinstance(image, str) or not image.startswith("/")
+                      or any(part in ("", ".", "..") for part in image[1:].split("/"))
+                      or not image.lower().endswith((".webp", ".jpg", ".jpeg", ".png"))):
+                      raise ValueError()
+              except (ValueError, KeyError, IndexError):
+                  raise PublicationError("El Markdown no contiene una referencia de imagen válida.") from None
+              entry = content("static" + image, commit)
+              if not isinstance(entry, dict) or entry.get("type") != "file":
+                  raise PublicationError("No se encontró la imagen referenciada por el artículo.")
+
+          def poster_path(path):
+              return path.startswith(POSTER_ROOT) and re.fullmatch(
+                  r"static/carteles/[^/\\\x00-\x1f\x7f]+\.(?:webp|jpg|jpeg|png)", path, flags=re.IGNORECASE
+              )
+
+          def poster_changes(pr, files):
+              written, removed, modified = {}, set(), set()
+              statuses = sorted(entry["status"] for entry in files)
+              if statuses not in (["added"], ["modified"], ["removed"], ["renamed"], ["added", "removed"]):
+                  raise PublicationError("La PR no corresponde a una subida, sustitución o retirada de un cartel.")
+              for entry in files:
+                  path, status = entry["filename"], entry["status"]
+                  if not poster_path(path):
+                      raise PublicationError("La PR incluye archivos fuera de static/carteles/.")
+                  if status == "renamed":
+                      previous = entry.get("previous_filename", "")
+                      if not poster_path(previous) or previous == path:
+                          raise PublicationError("El nombre anterior del cartel no está autorizado.")
+                      removed.add(previous)
+                  if status == "removed":
+                      removed.add(path)
+                      continue
+                  sha = entry.get("sha", "")
+                  name = POSTER_NAME.fullmatch(path[len(POSTER_ROOT):])
+                  if not name or not SHA.fullmatch(sha):
+                      raise PublicationError("El WebP no sigue la convención del Worker.")
+                  try:
+                      if name[1]:
+                          date.fromisoformat(name[1])
+                      date.fromisoformat(name[2])
+                  except ValueError:
+                      raise PublicationError("El nombre del cartel contiene una fecha inválida.") from None
+                  written[path] = sha
+                  if status == "modified":
+                      modified.add(path)
+              if written.keys() & removed:
+                  raise PublicationError("Un cartel no puede aparecer a la vez como escrito y retirado.")
+              target = next(iter(written or removed))
+              expected_body = f"Cartel gestionado desde el panel parroquial.\n\nArchivo: `{target}`"
+              if (pr.get("body") or "").strip() != expected_body:
+                  raise PublicationError("La descripción de la PR del Worker no coincide con el archivo del cartel.")
+              return written, removed, modified
+
+          def verify_poster_base(changes, commit):
+              written, removed, modified = changes
+              for path in written.keys() | removed:
+                  entry = content(path, commit)
+                  if path in removed or path in modified:
+                      if not isinstance(entry, dict) or entry.get("type") != "file":
+                          raise PublicationError("El cartel original no existe como archivo regular en la rama base.")
+                  elif entry is not None:
+                      raise PublicationError("El nombre del nuevo cartel ya está ocupado en la rama base.")
+
+          def verify_poster(changes, commit):
+              written, removed, _ = changes
+              for path, expected in written.items():
+                  entry = content(path, commit)
+                  if not isinstance(entry, dict) or entry.get("sha") != expected:
+                      raise PublicationError("El WebP no coincide con el archivo validado de la PR.")
+                  image = file_bytes(entry)
+                  if not (20 <= len(image) <= 1_000_000 and image[:4] == b"RIFF"
+                          and image[8:12] == b"WEBP"
+                          and int.from_bytes(image[4:8], "little") + 8 == len(image)):
+                      raise PublicationError("El cartel no contiene un WebP válido del tamaño permitido.")
+              if any(content(path, commit) is not None for path in removed):
+                  raise PublicationError("El archivo que debía retirarse sigue presente.")
+
+          def notify_news(number, commit):
+              token = os.environ.get("PUBLICATION_WEBHOOK_SECRET")
+              if not token:
+                  raise PublicationError("Falta PUBLICATION_WEBHOOK_SECRET.")
+              for attempt in range(3):
+                  try:
+                      result = request_json(WEBHOOK, token, "POST", {"prNumber": number, "mergeCommit": commit})
+                      if not result or result.get("success") is not True:
+                          raise PublicationError("El Worker no confirmó la noticia.")
+                      print(f"PR #{number}: noticia confirmada por el Worker.")
+                      return
+                  except PublicationError as error:
+                      if isinstance(error, ApiError) and error.status < 500 and error.status not in (408, 409, 429):
+                          raise
+                      if attempt == 2:
+                          raise
+                      time.sleep(2 ** attempt)
+
+          def verify_files(kind, publication, commit):
+              if kind == "noticia":
+                  verify_news(publication, commit)
+              else:
+                  verify_poster(publication, commit)
+
+          def verify_merge(pr, kind, publication):
+              commit = pr.get("merge_commit_sha") or ""
+              if not pr["merged"] or not SHA.fullmatch(commit):
+                  raise PublicationError("No hay un commit de fusión confirmado.")
+              verify_files(kind, publication, commit)
+              print(f"PR #{pr['number']} validada en el commit de fusión {commit}.")
+              return commit
+
+          def delete_merged_branch(pr):
+              ref = f"git/ref/heads/{quote(pr['head']['ref'], safe='/')}"
+              branch = github(ref, absent=True)
+              if branch and branch["object"]["sha"] == pr["head"]["sha"]:
+                  github(ref.replace("git/ref/", "git/refs/", 1), "DELETE", write=True, absent=True)
+
+          def verify_deploy(commit):
+              filters = urlencode({"event": "push", "branch": "main", "head_sha": commit})
+              for attempt in range(6):
+                  runs = github(f"actions/workflows/deploy.yml/runs?{filters}")["workflow_runs"]
+                  if any(run["head_sha"] == commit and run["event"] == "push" for run in runs):
+                      print(f"Despliegue de Hugo/Firebase activado para {commit}.")
+                      return
+                  if attempt < 5:
+                      time.sleep(5)
+              raise PublicationError("No se encontró la ejecución de deploy.yml para el commit publicado.")
+
+          def publication_files(pr, kind):
+              count = pr["changed_files"]
+              if kind == "cartel" and not 1 <= count <= 2:
+                  raise PublicationError("Una PR del Worker debe afectar a uno o dos archivos de cartelería.")
+              files = list(pages(f"pulls/{pr['number']}/files"))
+              if len(files) != count:
+                  raise PublicationError("La lista de archivos no coincide con los cambios declarados por GitHub.")
+              return news_path(files) if kind == "noticia" else poster_changes(pr, files)
+
+          def post_merge(pr, kind, publication, expected_commit):
+              number = pr["number"]
+              try:
+                  if pr.get("merge_commit_sha") != expected_commit:
+                      raise PublicationError("El commit de fusión no coincide con la respuesta de GitHub.")
+                  commit = verify_merge(pr, kind, publication)
+              except PublicationError as error:
+                  print(f"::error::PR #{number} fusionada con verificación pendiente. {error} Usa verificar_pr={number}.")
+                  return False
+
+              ok = True
+              if kind == "noticia":
+                  try:
+                      notify_news(number, commit)
+                  except PublicationError as error:
+                      print(f"::error::PR #{number} fusionada con confirmación pendiente. {error} Repite con verificar_pr={number} y reenviar_confirmacion activado.")
+                      ok = False
+              else:
+                  # El webhook editorial solo acepta PR asociadas a artículos.
+                  print(f"PR #{number}: el Worker confirmará el cartel mediante la consulta programada a GitHub.")
+              try:
+                  delete_merged_branch(pr)
+              except PublicationError as error:
+                  print(f"::warning::PR #{number}: no se pudo borrar su rama. {error}")
+              try:
+                  verify_deploy(commit)
+              except PublicationError as error:
+                  print(f"::error::PR #{number}: {error}")
+                  ok = False
+              return ok
+
+          def process_open(number, allowed):
+              for attempt in range(5):
+                  pr = github(f"pulls/{number}")
+                  kind = verify_origin(pr, allowed)
+                  if pr["state"] != "open" or pr["draft"] or pr["mergeable"] is not None:
+                      break
+                  if attempt < 4:
+                      time.sleep(10)
+              if pr["state"] != "open" or pr["draft"] or pr["mergeable"] is not True:
+                  print(f"PR #{number} pendiente por borrador, conflicto o mergeabilidad desconocida.")
+                  return True
+
+              head = pr["head"]["sha"]
+              publication = publication_files(pr, kind)
+              if kind == "noticia" and not os.environ.get("PUBLICATION_WEBHOOK_SECRET"):
+                  raise PublicationError("Falta PUBLICATION_WEBHOOK_SECRET para confirmar las noticias.")
+              if kind == "cartel":
+                  verify_poster_base(publication, pr["base"]["sha"])
+              verify_files(kind, publication, head)
+              latest = github(f"pulls/{number}")
+              verify_origin(latest, allowed)
+              if (latest["state"] != "open" or latest["draft"] or latest["mergeable"] is not True
+                  or latest["head"]["sha"] != head or latest["base"]["sha"] != pr["base"]["sha"]
+                  or (kind == "cartel" and latest.get("body") != pr.get("body"))):
+                  raise PublicationError("La PR cambió durante la comprobación. Se deja abierta.")
+              result = github(f"pulls/{number}/merge", "PUT", {"sha": head, "merge_method": "merge"}, write=True)
+              if not result or result.get("merged") is not True:
+                  raise PublicationError("GitHub no confirmó la fusión.")
+              try:
+                  merged = github(f"pulls/{number}")
+              except PublicationError as error:
+                  print(f"::error::PR #{number} fusionada con comprobación pendiente. {error} Usa verificar_pr={number}.")
+                  return False
+              return post_merge(merged, kind, publication, result.get("sha"))
+
+          def run():
+              allowed = author_ids()
+              number = os.environ["VERIFICAR_PR"].strip()
+              resend = os.environ["REENVIAR_CONFIRMACION"] == "true"
+              if number:
+                  if not re.fullmatch(r"[1-9][0-9]*", number):
+                      raise PublicationError("verificar_pr debe ser un número de PR válido.")
+                  pr = github(f"pulls/{number}")
+                  kind = verify_origin(pr, allowed)
+                  if not pr["merged"]:
+                      raise PublicationError("La verificación manual requiere una PR ya fusionada.")
+                  commit = verify_merge(pr, kind, publication_files(pr, kind))
+                  if kind == "noticia" and resend:
+                      notify_news(int(number), commit)
+                  elif kind == "cartel":
+                      print("El estado y la limpieza del cartel se recuperan mediante la consulta programada del Worker.")
+                  return True
+              if resend:
+                  raise PublicationError("Introduce verificar_pr para reenviar una confirmación.")
+              if not os.environ["PUBLICATION_MERGE_TOKEN"] or os.environ["PUBLICATION_MERGE_TOKEN"] == os.environ["GH_TOKEN"]:
+                  raise PublicationError("Configura PUBLICATION_MERGE_TOKEN para que la fusión active el despliegue por push.")
+              if github("actions/workflows/deploy.yml")["state"] != "active":
+                  raise PublicationError("El workflow deploy.yml debe estar activo para publicar el sitio.")
+
+              ok = True
+              for candidate in list(pages("pulls", state="open", base="main")):
+                  number = candidate["number"]
+                  if candidate["draft"] or not publication_kind(candidate["head"]["ref"]):
+                      continue
+                  try:
+                      if not process_open(number, allowed):
+                          ok = False
+                  except PublicationError as error:
+                      print(f"::warning::PR #{number}: {error}")
+              return ok
+
+          if __name__ == "__main__":
+              try:
+                  sys.exit(0 if run() else 1)
+              except PublicationError as error:
+                  print(f"::error::{error}")
+                  sys.exit(1)
+          PY
