@@ -14,6 +14,10 @@ on:
         required: false
         type: boolean
         default: false
+      preparar_cartel_pr:
+        description: "Número de una PR antigua de cartel en borrador que se quiere dejar lista para la siguiente ejecución"
+        required: false
+        type: string
 
 concurrency:
   group: publicar-noticias-y-carteles
@@ -39,6 +43,7 @@ jobs:
           PUBLICATION_WEBHOOK_SECRET: ${{ secrets.PUBLICATION_WEBHOOK_SECRET }}
           VERIFICAR_PR: ${{ inputs.verificar_pr }}
           REENVIAR_CONFIRMACION: ${{ inputs.reenviar_confirmacion }}
+          PREPARAR_CARTEL_PR: ${{ inputs.preparar_cartel_pr }}
         run: |
           python3 - <<'PY'
           import base64
@@ -64,6 +69,9 @@ jobs:
           )
 
           class PublicationError(Exception):
+              pass
+
+          class SkipPublication(PublicationError):
               pass
 
           class ApiError(PublicationError):
@@ -146,7 +154,7 @@ jobs:
               if (not kind or base["ref"] != "main" or base_repo.get("full_name") != REPO
                   or not base_repo.get("id") or head_repo.get("id") != base_repo["id"]
                   or (pr.get("user") or {}).get("id") not in allowed):
-                  raise PublicationError("Rama, repositorio de origen o autor fuera de la publicación autorizada.")
+                  raise SkipPublication("Rama, repositorio de origen o autor fuera de la publicación autorizada.")
               if not SHA.fullmatch(head["sha"]) or not SHA.fullmatch(base["sha"]):
                   raise PublicationError("GitHub no devolvió un HEAD y una base válidos.")
               return kind
@@ -300,6 +308,41 @@ jobs:
                   raise PublicationError("La lista de archivos no coincide con los cambios declarados por GitHub.")
               return news_path(files) if kind == "noticia" else poster_changes(pr, files)
 
+          def prepare_draft_poster(number):
+              pr = github(f"pulls/{number}")
+              allowed = author_ids()
+              if verify_origin(pr, allowed) != "cartel" or pr["state"] != "open" or pr.get("auto_merge"):
+                  raise PublicationError("Solo se puede preparar una PR de cartel abierta y sin fusión automática de GitHub.")
+              if not pr["draft"]:
+                  print(f"PR #{number}: ya está lista para el flujo de publicación.")
+                  return
+              changes = publication_files(pr, "cartel")
+              verify_poster_base(changes, pr["base"]["sha"])
+              verify_poster(changes, pr["head"]["sha"])
+              latest = github(f"pulls/{number}")
+              verify_origin(latest, allowed)
+              if (any(latest.get(key) != pr.get(key) for key in ("state", "draft", "node_id", "body", "auto_merge"))
+                  or latest["head"]["sha"] != pr["head"]["sha"] or latest["head"]["ref"] != pr["head"]["ref"]
+                  or latest["base"]["sha"] != pr["base"]["sha"]):
+                  raise PublicationError("La PR cambió durante la comprobación. Se conserva el borrador.")
+              token = os.environ["PUBLICATION_MERGE_TOKEN"]
+              if not token:
+                  raise PublicationError("Para preparar una PR antigua, PUBLICATION_MERGE_TOKEN necesita Pull requests: write.")
+              result = request_json("https://api.github.com/graphql", token, "POST", {
+                  "query": """
+                      mutation($id: ID!) {
+                          markPullRequestReadyForReview(input: {pullRequestId: $id}) {
+                              pullRequest { isDraft }
+                          }
+                      }
+                  """,
+                  "variables": {"id": pr["node_id"]},
+              })
+              ready = (((result or {}).get("data") or {}).get("markPullRequestReadyForReview") or {}).get("pullRequest")
+              if not ready or ready.get("isDraft") is not False:
+                  raise PublicationError("GitHub no pudo preparar la PR. Comprueba el permiso Pull requests: write.")
+              print(f"PR #{number}: lista. La ejecución normal volverá a verificar sus cambios antes de fusionarla.")
+
           def post_merge(pr, kind, publication, expected_commit):
               number = pr["number"]
               try:
@@ -339,9 +382,14 @@ jobs:
                       break
                   if attempt < 4:
                       time.sleep(10)
-              if pr["state"] != "open" or pr["draft"] or pr["mergeable"] is not True:
-                  print(f"PR #{number} pendiente por borrador, conflicto o mergeabilidad desconocida.")
-                  return True
+              if pr["state"] != "open":
+                  raise SkipPublication("La PR ya no está abierta.")
+              if pr["draft"]:
+                  raise SkipPublication("La PR está en estado Draft.")
+              if pr["mergeable"] is False:
+                  raise SkipPublication("La PR tiene conflictos.")
+              if pr["mergeable"] is not True:
+                  raise SkipPublication("GitHub aún no ha determinado la mergeabilidad.")
 
               head = pr["head"]["sha"]
               publication = publication_files(pr, kind)
@@ -355,7 +403,7 @@ jobs:
               if (latest["state"] != "open" or latest["draft"] or latest["mergeable"] is not True
                   or latest["head"]["sha"] != head or latest["base"]["sha"] != pr["base"]["sha"]
                   or (kind == "cartel" and latest.get("body") != pr.get("body"))):
-                  raise PublicationError("La PR cambió durante la comprobación. Se deja abierta.")
+                  raise SkipPublication("La PR cambió durante la comprobación. Se deja abierta.")
               result = github(f"pulls/{number}/merge", "PUT", {"sha": head, "merge_method": "merge"}, write=True)
               if not result or result.get("merged") is not True:
                   raise PublicationError("GitHub no confirmó la fusión.")
@@ -366,15 +414,66 @@ jobs:
                   return False
               return post_merge(merged, kind, publication, result.get("sha"))
 
+          def publish_open():
+              candidates = list(pages("pulls", state="open", base="main"))
+              merged, skipped, failed, follow_up = [], [], [], []
+              allowed = None
+              print(f"PR abiertas hacia main encontradas: {len(candidates)}")
+
+              for candidate in candidates:
+                  number = candidate["number"]
+                  branch = candidate["head"]["ref"]
+                  kind = publication_kind(branch)
+                  state = "Draft" if candidate["draft"] else "Abierta"
+                  print(f"PR #{number} · {kind or 'tipo no admitido'} · {state} · {json.dumps(branch, ensure_ascii=False)}")
+                  try:
+                      if not kind:
+                          raise SkipPublication("Rama no autorizada.")
+                      if candidate["draft"]:
+                          raise SkipPublication("La PR está en estado Draft.")
+                      if allowed is None:
+                          token = os.environ["PUBLICATION_MERGE_TOKEN"]
+                          if not token or token == os.environ["GH_TOKEN"]:
+                              raise PublicationError("Configura PUBLICATION_MERGE_TOKEN para que la fusión active el despliegue por push.")
+                          if github("actions/workflows/deploy.yml")["state"] != "active":
+                              raise PublicationError("El workflow deploy.yml debe estar activo para publicar el sitio.")
+                          allowed = author_ids()
+                      verified = process_open(number, allowed)
+                      merged.append(number)
+                      if not verified:
+                          follow_up.append(number)
+                  except SkipPublication as error:
+                      skipped.append(number)
+                      print(f"PR #{number} omitida. {error}")
+                  except PublicationError as error:
+                      failed.append(number)
+                      print(f"::error::PR #{number} fallida. {error}")
+
+              summary = [f"Encontradas: {len(candidates)}"]
+              for label, numbers in (("Fusionadas", merged), ("Omitidas", skipped), ("Fallidas antes de confirmar la fusión", failed),
+                                     ("Fusionadas con comprobaciones pendientes", follow_up)):
+                  ids = ", ".join(f"#{number}" for number in numbers)
+                  summary.append(f"{label}: {len(numbers)}" + (f" ({ids})" if ids else ""))
+              print("\nResumen de publicación\n" + "\n".join(summary))
+              if summary_path := os.environ.get("GITHUB_STEP_SUMMARY"):
+                  with open(summary_path, "a", encoding="utf-8") as output:
+                      output.write("## Resumen de publicación\n\n- " + "\n- ".join(summary) + "\n")
+              return not (failed or follow_up)
+
           def run():
-              allowed = author_ids()
               number = os.environ["VERIFICAR_PR"].strip()
               resend = os.environ["REENVIAR_CONFIRMACION"] == "true"
+              draft = os.environ.get("PREPARAR_CARTEL_PR", "").strip()
+              if draft:
+                  if number or resend or not re.fullmatch(r"[1-9][0-9]*", draft):
+                      raise PublicationError("Introduce solo el número de la PR de cartel en preparar_cartel_pr.")
+                  prepare_draft_poster(draft)
+                  return True
               if number:
                   if not re.fullmatch(r"[1-9][0-9]*", number):
                       raise PublicationError("verificar_pr debe ser un número de PR válido.")
                   pr = github(f"pulls/{number}")
-                  kind = verify_origin(pr, allowed)
+                  kind = verify_origin(pr, author_ids())
                   if not pr["merged"]:
                       raise PublicationError("La verificación manual requiere una PR ya fusionada.")
                   commit = verify_merge(pr, kind, publication_files(pr, kind))
@@ -385,48 +484,7 @@ jobs:
                   return True
               if resend:
                   raise PublicationError("Introduce verificar_pr para reenviar una confirmación.")
-              if not os.environ["PUBLICATION_MERGE_TOKEN"] or os.environ["PUBLICATION_MERGE_TOKEN"] == os.environ["GH_TOKEN"]:
-                  raise PublicationError("Configura PUBLICATION_MERGE_TOKEN para que la fusión active el despliegue por push.")
-              if github("actions/workflows/deploy.yml")["state"] != "active":
-                  raise PublicationError("El workflow deploy.yml debe estar activo para publicar el sitio.")
-
-              ok = True
-              candidates = list(pages("pulls", state="open", base="main"))
-
-              print("=" * 50)
-              print("BUSCANDO PR ABIERTAS")
-              print(f"PR encontradas: {len(candidates)}")
-              print("=" * 50)
-
-              for candidate in candidates:
-                  number = candidate["number"]
-                  branch = candidate["head"]["ref"]
-                  kind = publication_kind(branch)
-
-                  print("")
-                  print("-" * 50)
-                  print(f"PR #{number}")
-                  print(f"Titulo: {candidate['title']}")
-                  print(f"Rama: {branch}")
-                  print(f"Tipo: {kind or 'No reconocido'}")
-                  print(f"Borrador: {candidate['draft']}")
-                  print("-" * 50)
-
-                  if candidate["draft"]:
-                      print("Se omite: PR en estado Draft.")
-                      continue
-
-                  if not kind:
-                      print("Se omite: rama no autorizada.")
-                      continue
-
-                  print("Procesando publicacion...")
-                  try:
-                      if not process_open(number, allowed):
-                          ok = False
-                  except PublicationError as error:
-                      print(f"::warning::PR #{number}: {error}")
-              return ok
+              return publish_open()
 
           if __name__ == "__main__":
               try:
