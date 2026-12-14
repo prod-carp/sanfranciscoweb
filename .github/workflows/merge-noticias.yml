@@ -391,10 +391,36 @@ jobs:
                   raise PublicationError("El workflow deploy.yml debe estar activo para publicar el sitio.")
 
               ok = True
-              for candidate in list(pages("pulls", state="open", base="main")):
+              candidates = list(pages("pulls", state="open", base="main"))
+
+              print("=" * 50)
+              print("BUSCANDO PR ABIERTAS")
+              print(f"PR encontradas: {len(candidates)}")
+              print("=" * 50)
+
+              for candidate in candidates:
                   number = candidate["number"]
-                  if candidate["draft"] or not publication_kind(candidate["head"]["ref"]):
+                  branch = candidate["head"]["ref"]
+                  kind = publication_kind(branch)
+
+                  print("")
+                  print("-" * 50)
+                  print(f"PR #{number}")
+                  print(f"Titulo: {candidate['title']}")
+                  print(f"Rama: {branch}")
+                  print(f"Tipo: {kind or 'No reconocido'}")
+                  print(f"Borrador: {candidate['draft']}")
+                  print("-" * 50)
+
+                  if candidate["draft"]:
+                      print("Se omite: PR en estado Draft.")
                       continue
+
+                  if not kind:
+                      print("Se omite: rama no autorizada.")
+                      continue
+
+                  print("Procesando publicacion...")
                   try:
                       if not process_open(number, allowed):
                           ok = False
