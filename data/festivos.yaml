@@ -17,24 +17,21 @@
 # - titulo: "Horario especial"
 #   fecha: "2027-12-25"
 #   horario: personalizado
-
+- titulo: "Todos los Santos"
+  fecha: "11-01"
+  horario: festivo
 - titulo: "Inmaculada Concepción"
   fecha: "12-08"
   horario: festivo
-
-# Otras fechas propuestas: descomentar una vez confirmado el horario parroquial.
-# - titulo: "Santa María, Madre de Dios"
-#   fecha: "01-01"
-#   horario: festivo
-# - titulo: "Epifanía del Señor"
-#   fecha: "01-06"
-#   horario: festivo
-# - titulo: "Asunción de la Virgen"
-#   fecha: "08-15"
-#   horario: festivo
-# - titulo: "Todos los Santos"
-#   fecha: "11-01"
-#   horario: festivo
-# - titulo: "Natividad del Señor"
-#   fecha: "12-25"
-#   horario: festivo
+- titulo: "Nochebuena"
+  fecha: "12-24"
+  horario: festivo
+- titulo: "Natividad del Señor"
+  fecha: "12-25"
+  horario: festivo
+- titulo: "Santa María, Madre de Dios"
+  fecha: "01-01"
+  horario: festivo
+- titulo: "Epifanía del Señor"
+  fecha: "01-06"
+  horario: festivo
