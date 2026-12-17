@@ -382,7 +382,7 @@
 
 # Cáritas
 - titulo: "Cáritas"
-  hora: "18:07"
+  hora: "18:05"
   fin: "18:30"
   url: "/caritas.html"
   icono: "❤️"
@@ -395,6 +395,7 @@
 - titulo: "Manualidades"
   hora: "17:30"
   fin: "19:30"
+  visible: false
   url: "/manualidades.html"
   icono: "✂️"
   recurrencia:
