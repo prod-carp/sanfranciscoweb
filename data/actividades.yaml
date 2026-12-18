@@ -276,12 +276,17 @@
 - titulo: "Rosario con el manto de la Virgen"
   hora: "18:00"
   fin: "19:15"
-  visible: true
+  visible: false
   url: "/rosariomanto.html"
   recurrencia:
     tipo: mensual
     dia: sabado
     ordinal: 3
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-23"
+      - fecha-inicio: "01-10"
+        fecha-fin: "06-20"
 
 # ------------ACTIVIDADES SEMANALES -------------
 

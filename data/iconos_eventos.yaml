@@ -3,9 +3,13 @@
   icono: "⛪"
   url: "/#horario-misas"
 
-- claves: ["rosario", "guadalupe"]
+- claves: ["rosario"]
   icono: "📿"
   url: "/noticias/oraciones/rezar-el-rosario/"
+
+- claves: ["guadalupe"]
+  icono: "📿"
+  url: "/rosariomanto.html"
 
 - claves: ["adoracion", "santisimo"]
   icono: "🔆"
