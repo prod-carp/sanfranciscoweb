@@ -126,35 +126,6 @@
 # - Los cambios de datos requieren volver a publicar la web con Hugo.
 
 
-
-- titulo: "Santa Misa [Colecta para Cáritas Parroquial]"
-  fecha: "2026-11-15"
-  hora: "12:30"
-  fin: "13:30"
-  visible: true
-  url: "/caritas.html"
-
-- titulo: "Santa Misa [Colecta para Cáritas Parroquial]"
-  fecha: "2026-11-15"
-  hora: "11:00"
-  fin: "12:00"
-  visible: true
-  url: "/caritas.html"
-
-- titulo: "Operación Kilo-litro"
-  fecha: "2026-11-15"
-  hora: "11:45"
-  fin: "13:45"
-  visible: true
-  url: "/noticias/parroquia/11-09-operacion-kilo/"
-
-- titulo: "Convivencia curso Catequesis"
-  fecha: "2026-11-21"
-  hora: "11:00"
-  fin: "18:00"
-  url: ""
-  destacado: true
-
 - titulo: "Mercadillo de Navidad"
   fecha: "2026-11-22"
   hora: "12:00"
@@ -176,20 +147,12 @@
   hora: "10:00"
   fin: "18:00"
   destacado: true
-#  url: "/actualidad/mercadillo-solidario/"
-
 
 - titulo: "Paraliturgia de Navidad"
   fecha: "2026-12-20"
   hora: "12:30"
   fin: "14:30"
   icono: "🔆"
-
-# - titulo: " "
-#  fecha: "2026-12-08"
-#  hora: "19:30"
-#  fin: "20:30"
-#  visible: true
 
 
 # ----------- FESTIVIDADES -----------------
@@ -199,6 +162,7 @@
   fecha: "2026-11-02"
   hora: "19:30"
   fin: "20:00"
+  visible: true
   destacado: true
   url: "/noticias/2026-10-25-dia-de-todos-los-santos-en-san-francisco-y-santa-clara/"
   icono: "⛪"
@@ -242,6 +206,9 @@
     tipo: mensual
     dia: domingo
     ordinal: 2
+    periodos:
+      - fecha-inicio: "11-07"
+        fecha-fin: "07-15"
 
 - titulo: "Santa Misa [Colecta para Cáritas Parroquial]"
   hora: "12:30"
@@ -251,15 +218,22 @@
     tipo: mensual
     dia: domingo
     ordinal: 2
+    periodos:
+      - fecha-inicio: "11-07"
+        fecha-fin: "07-15"
 
 - titulo: "Operación Kilo"
   hora: "12:00"
   fin: "13:30"
   visible: true
+  url: "/noticias/parroquia/11-09-operacion-kilo/"
   recurrencia:
     tipo: mensual
     dia: domingo
     ordinal: 2
+    periodos:
+      - fecha-inicio: "11-07"
+        fecha-fin: "07-15"
 
 # Segundo sabado de cada mes
 - titulo: "Adoración nocturna"
@@ -271,6 +245,9 @@
     tipo: mensual
     dia: sabado
     ordinal: 2
+    periodos:
+      - fecha-inicio: "10-05"
+        fecha-fin: "07-15"
 
 # Tercer sabado de cada mes
 - titulo: "Rosario con el manto de la Virgen"
@@ -283,10 +260,8 @@
     dia: sabado
     ordinal: 3
     periodos:
-      - fecha-inicio: "10-02"
-        fecha-fin: "12-23"
-      - fecha-inicio: "01-10"
-        fecha-fin: "06-20"
+      - fecha-inicio: "10-05"
+        fecha-fin: "07-15"
 
 # ------------ACTIVIDADES SEMANALES -------------
 
@@ -300,6 +275,11 @@
     tipo: semanal
     dias: [martes]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-20"
+      - fecha-inicio: "01-10"
+        fecha-fin: "06-20"
 
 # Grupo Cana
 - titulo: "Caná"
@@ -311,6 +291,11 @@
     tipo: semanal
     dias: [miercoles]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-20"
+      - fecha-inicio: "01-10"
+        fecha-fin: "06-20"
 
 # Despacho parroquial
 - titulo: "Despacho parroquial"
@@ -321,6 +306,11 @@
     tipo: semanal
     dias: [miercoles]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-20"
+      - fecha-inicio: "01-10"
+        fecha-fin: "07-20"
 
 # Confesiones
 - titulo: "Confesiones"
@@ -332,6 +322,11 @@
     tipo: semanal
     dias: [jueves]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-20"
+      - fecha-inicio: "01-10"
+        fecha-fin: "07-20"
 
 # Despacho parroquial
 - titulo: "Despacho parroquial"
@@ -342,6 +337,11 @@
     tipo: semanal
     dias: [jueves]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-20"
+      - fecha-inicio: "01-10"
+        fecha-fin: "07-20"
 
 # Grupo de oración
 - titulo: "Grupo de oración"
@@ -353,6 +353,11 @@
     tipo: semanal
     dias: [jueves]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-20"
+      - fecha-inicio: "01-10"
+        fecha-fin: "07-20"
 
 # Exposición del Santísimo
 # - titulo: "Exposición del Santísimo"
@@ -429,16 +434,17 @@
     dias: [viernes]
     excluir-festivos: true
 
-# Sabados
-# - titulo: "Life Teen"
-#   hora: "11:00"
-#   fin: "12:45"
-#   url: "/lifeteen.html"
-#   icono: "🕊️"
-#   recurrencia:
-#     tipo: semanal
-#     dias: [sabado]
-#     excluir-festivos: true
+# LIFE TEEN
+- titulo: "Life Teen"
+  hora: "11:00"
+  fin: "12:45"
+  visible: false
+  url: "/lifeteen.html"
+  icono: "🕊️"
+  recurrencia:
+    tipo: semanal
+    dias: [sabado]
+    excluir-festivos: true
 
 # Monaguillos
 - titulo: "Monaguillos"
