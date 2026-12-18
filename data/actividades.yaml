@@ -245,6 +245,7 @@
     tipo: mensual
     dia: sabado
     ordinal: 2
+    excluir-festivos: true
     periodos:
       - fecha-inicio: "10-05"
         fecha-fin: "07-15"
@@ -259,6 +260,7 @@
     tipo: mensual
     dia: sabado
     ordinal: 3
+    excluir-festivos: true
     periodos:
       - fecha-inicio: "10-05"
         fecha-fin: "07-15"
@@ -277,8 +279,8 @@
     excluir-festivos: true
     periodos:
       - fecha-inicio: "10-02"
-        fecha-fin: "12-20"
-      - fecha-inicio: "01-10"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
         fecha-fin: "06-20"
 
 # Grupo Cana
@@ -293,8 +295,8 @@
     excluir-festivos: true
     periodos:
       - fecha-inicio: "10-02"
-        fecha-fin: "12-20"
-      - fecha-inicio: "01-10"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
         fecha-fin: "06-20"
 
 # Despacho parroquial
@@ -308,8 +310,8 @@
     excluir-festivos: true
     periodos:
       - fecha-inicio: "10-02"
-        fecha-fin: "12-20"
-      - fecha-inicio: "01-10"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
         fecha-fin: "07-20"
 
 # Confesiones
@@ -324,8 +326,8 @@
     excluir-festivos: true
     periodos:
       - fecha-inicio: "10-02"
-        fecha-fin: "12-20"
-      - fecha-inicio: "01-10"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
         fecha-fin: "07-20"
 
 # Despacho parroquial
@@ -339,8 +341,8 @@
     excluir-festivos: true
     periodos:
       - fecha-inicio: "10-02"
-        fecha-fin: "12-20"
-      - fecha-inicio: "01-10"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
         fecha-fin: "07-20"
 
 # Grupo de oración
@@ -355,18 +357,25 @@
     excluir-festivos: true
     periodos:
       - fecha-inicio: "10-02"
-        fecha-fin: "12-20"
-      - fecha-inicio: "01-10"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
         fecha-fin: "07-20"
 
 # Exposición del Santísimo
-# - titulo: "Exposición del Santísimo"
-#   hora: "10:00"
-#   fin: "19:30"
-#   url: "/exposicion-santisimo.html"
-#   recurrencia:
-#     tipo: semanal
-#     dias: [jueves]
+- titulo: "Exposición del Santísimo"
+  hora: "10:00"
+  fin: "19:30"
+  visible: false
+  url: "/exposicion-santisimo.html"
+  recurrencia:
+    tipo: semanal
+    dias: [jueves]
+    excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
+        fecha-fin: "07-20"
 
 # Manualidades
 - titulo: "Manualidades"
@@ -378,6 +387,11 @@
     tipo: semanal
     dias: [jueves]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
+        fecha-fin: "07-20"
 
 # Grupo de oración
 - titulo: "Oración de las madres"
@@ -389,6 +403,11 @@
     tipo: semanal
     dias: [jueves]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
+        fecha-fin: "07-20"
 
 # Cáritas
 - titulo: "Cáritas"
@@ -400,6 +419,11 @@
     tipo: semanal
     dias: [jueves]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-13"
+        fecha-fin: "07-20"
 
 # Manualidades2
 - titulo: "Manualidades"
@@ -412,6 +436,11 @@
     tipo: semanal
     dias: [viernes]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
+        fecha-fin: "07-20"
 
 # Confirmación
 - titulo: "Jóvenes para confirmación"
@@ -423,6 +452,11 @@
     tipo: semanal
     dias: [viernes]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
+        fecha-fin: "07-20"
 
 # Liturgia
 - titulo: "Preparación liturgia"
@@ -433,6 +467,11 @@
     tipo: semanal
     dias: [viernes]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
+        fecha-fin: "07-20"
 
 # LIFE TEEN
 - titulo: "Life Teen"
@@ -445,6 +484,11 @@
     tipo: semanal
     dias: [sabado]
     excluir-festivos: true
+    periodos:
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-19"
+      - fecha-inicio: "01-17"
+        fecha-fin: "07-20"
 
 # Monaguillos
 - titulo: "Monaguillos"
@@ -458,7 +502,7 @@
     periodos:
       - fecha-inicio: "10-02"
         fecha-fin: "12-23"
-      - fecha-inicio: "01-10"
+      - fecha-inicio: "01-15"
         fecha-fin: "06-20"
 
 # Mision David
@@ -473,7 +517,7 @@
     periodos:
       - fecha-inicio: "10-02"
         fecha-fin: "12-23"
-      - fecha-inicio: "01-10"
+      - fecha-inicio: "01-17"
         fecha-fin: "06-20"
 
 # CORO
@@ -488,5 +532,5 @@
     periodos:
       - fecha-inicio: "10-02"
         fecha-fin: "12-23"
-      - fecha-inicio: "01-10"
+      - fecha-inicio: "01-15"
         fecha-fin: "06-20"

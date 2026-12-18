@@ -23,17 +23,17 @@
           "nombre": "Misa con niños",
           "hora": "Domingos, 11:00",
           "desde": "10-05",
-          "hasta": "12-22"          
+          "hasta": "12-21"          
         },
         {
           "nombre": "Misa con niños",
           "hora": "Domingos, 11:00",
-          "desde": "01-07",
+          "desde": "01-15",
           "hasta": "06-30"          
         },
         {
           "nombre": "Domingos y festivos",
-          "aplica": "domingo_y_festivo",
+          "aplica(desactivado)": "domingo_y_festivo",
           "hora": "12:30"
         }
       ]
@@ -51,7 +51,15 @@
         },
         {
           "nombre": "Jueves por la mañana",
-          "hora": "10:00–12:00"
+          "hora": "10:00–12:00",
+          "desde": "09-01",
+          "hasta": "12-18" 
+        },
+        {
+          "nombre": "Jueves por la mañana",
+          "hora": "10:00–12:00",
+          "desde": "01-15",
+          "hasta": "07-20" 
         }
       ]
     },
@@ -66,7 +74,7 @@
           "nombre": "Exposición del Santísimo",
           "hora": "Jueves, 10:00–19:30",
           "desde": "09-01",
-          "hasta": "12-22" 
+          "hasta": "12-18" 
         },
         {
           "nombre": "Exposición del Santísimo",
@@ -92,13 +100,13 @@
           "nombre": "Miércoles",
           "hora": "17:00–18:00",
           "desde": "09-01",
-          "hasta": "12-22" 
+          "hasta": "12-18" 
         },
         {
           "nombre": "Jueves",
           "hora": "12:00–13:00",
           "desde": "09-01",
-          "hasta": "12-22"
+          "hasta": "12-18"
         },
         {
           "nombre": "Miércoles",
