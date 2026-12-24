@@ -247,7 +247,7 @@
 - titulo: "Adoración nocturna"
   hora: "18:30"
   fin: "23:30"
-  visible: true
+  visible: false
   url: "/ane.html"
   recurrencia:
     tipo: mensual
