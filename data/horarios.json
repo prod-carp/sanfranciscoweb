@@ -33,7 +33,7 @@
         },
         {
           "nombre": "Domingos y festivos",
-          "aplica(desactivado)": "domingo_y_festivo",
+          "aplica": "domingo_y_festivo",
           "hora": "12:30"
         }
       ]

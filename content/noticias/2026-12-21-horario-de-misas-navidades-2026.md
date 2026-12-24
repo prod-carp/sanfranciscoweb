@@ -14,7 +14,7 @@ tags = []
 
 La Parroquia de San Francisco y Santa Clara de Asís invita a toda la familia a vivir el misterio de la Natividad. Para compartir estos momentos de alegría y esperanza en la luz del Niño Jesús, se celebrarán las siguientes misas:
 
-- **24 de diciembre 2026** – **Misa del Gallo** a las **24:00 h** (misa que abre la temporada navideña).
+- **24 de diciembre 2026** – **[Misa](/noticias/oraciones/2026-08-01-guia-para-participar-en-la-santa-misa/) del Gallo** a las **24:00 h** (misa que abre la temporada navideña).
 - **25 de diciembre 2026** – **Natividad del Señor** a las **12:30 h**.
 - **1 de enero 2027** – **Santa María, Madre de Dios** a las **12:30 h**.
 - **6 de enero 2027** – **Epifanía del Señor** a las **12:30 h**.

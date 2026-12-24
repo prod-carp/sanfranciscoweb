@@ -195,6 +195,14 @@
   visible: true
   url: "/noticias/parroquia/12-13-bendicion-belenes/"
 
+
+- titulo: "SIN MISA DEL 24/12"
+  fecha: "2026-12-24"
+  hora: "12:30"
+  fin: "13:30"
+  visible: anular
+
+
 # ------------ACTIVIDADES MENSUALES -------------
 
 # Segundo domingo de cada mes
