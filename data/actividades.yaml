@@ -215,8 +215,10 @@
     dia: domingo
     ordinal: 2
     periodos:
-      - fecha-inicio: "11-07"
-        fecha-fin: "07-15"
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-22"
+      - fecha-inicio: "01-13"
+        fecha-fin: "06-20"
 
 - titulo: "Santa Misa [Colecta para Cáritas Parroquial]"
   hora: "12:30"
