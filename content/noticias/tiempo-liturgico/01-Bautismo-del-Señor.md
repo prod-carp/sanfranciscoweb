@@ -135,7 +135,7 @@ Recordar nuestro bautismo no significa mirar solamente al pasado. Significa reno
 
 ## ¿Cuándo se celebra el Bautismo del Señor?
 
-La Iglesia celebra el **Bautismo del Señor después de la solemnidad de la Epifanía**, con el que concluye el tiempo de Navidad en el calendario litúrgico romano.
+La Iglesia celebra el **Bautismo del Señor después de la solemnidad de la Epifanía**, con el que concluye el tiempo de [Navidad](/noticias/santoral/12-25-Navidad/) en el calendario litúrgico romano.
 
 La fecha concreta puede variar según el calendario de cada país, pero normalmente se celebra el **domingo posterior a la Epifanía**.
 

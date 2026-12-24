@@ -96,7 +96,7 @@ Su vida puede resumirse en una llamada muy sencilla: **conocer a Cristo, permane
 
 ## ¿Cuándo se celebra San Juan Evangelista?
 
-La Iglesia celebra a **San Juan Evangelista el 27 de diciembre**, dentro de la Octava de Navidad, inmediatamente después de celebrar la Navidad y la fiesta de San Esteban.
+La Iglesia celebra a **San Juan Evangelista el 27 de diciembre**, dentro de la Octava de [Navidad](/noticias/santoral/12-25-Navidad/), inmediatamente después de celebrar la Navidad y la fiesta de [San Esteban](/noticias/santoral/12-26-San-Esteban/).
 
 En el calendario litúrgico romano es una **fiesta**.
 

@@ -27,7 +27,7 @@ Madre querida, enséñanos a [escuchar la Palabra de Dios](/noticias/escuchar-la
 
 Acompaña a [nuestra parroquia](/fotos.html), protege a nuestras familias, fortalece a los enfermos, consuela a quienes sufren y despierta en todos nosotros el deseo de vivir más cerca de Jesús.
 
-Que esta novena nos ayude a preparar el corazón para la Navidad y a recibir a Cristo con la misma fe, humildad y alegría con que tú lo recibiste.
+Que esta novena nos ayude a preparar el corazón para la [Navidad](/noticias/santoral/12-25-Navidad/) y a recibir a Cristo con la misma fe, humildad y alegría con que tú lo recibiste.
 
 Amén.
 

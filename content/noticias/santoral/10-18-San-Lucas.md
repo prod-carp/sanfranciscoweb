@@ -93,7 +93,7 @@ Después aparecen los pastores, a quienes los ángeles anuncian el nacimiento de
 
 “Os ha nacido hoy, en la ciudad de David, un Salvador, que es el Cristo, el Señor” (Lc 2,11).
 
-Este relato ha marcado profundamente la celebración cristiana de la Navidad.
+Este relato ha marcado profundamente la celebración cristiana de la [Navidad](/noticias/santoral/12-25-Navidad/).
 
 Lucas nos muestra que el Salvador no llega rodeado de riquezas y poder humano. Dios se manifiesta en la humildad de un niño.
 

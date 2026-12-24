@@ -1,7 +1,7 @@
 +++
 title = 'Rosario en honor a la Virgen de Guadalupe en Fuenlabrada'
 subtitle = 'La parroquia San Francisco y Santa Clara invita a todos los fieles a participar en un encuentro de oración dedicado a la Virgen de Guadalupe'
-date = '2026-12-08T00:00:00+02:00'
+date = '2027-01-11T00:00:00+02:00'
 draft = false
 categorias = ["Parroquia"]
 weight = 0
@@ -11,7 +11,7 @@ tags = []
 
 La parroquia San Francisco y [Santa Clara](/santaclara.html) invita a todos los fieles a participar en un encuentro de oración dedicado a la Virgen de Guadalupe, una ocasión para reunirse en comunidad, rezar el santo [rosario](/noticias/oraciones/rezar-el-rosario/) y poner bajo la protección maternal de María nuestras familias, nuestras necesidades y las del mundo entero.
 
-**Próximo encuentro:** 12 de Diciembre a las 18:00
+**Próximo encuentro:** 16 de Enero a las 18:00
 
 **Lugar:** Parroquia San Francisco y Santa Clara, Fuenlabrada.
 
@@ -47,7 +47,7 @@ Estas palabras, tradicionalmente asociadas al mensaje de la Virgen de Guadalupe 
 
 Con este espíritu, la parroquia San Francisco y Santa Clara invita a toda la comunidad a participar en el próximo rosario en honor a Nuestra Señora de Guadalupe.
 
-**Fecha:** 17 de Octubre
+**Fecha:** 16 de Enero
 
 **Hora:** 18:00
 

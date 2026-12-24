@@ -11,7 +11,7 @@ image = "/assets/images/manualidades.webp"
 
 # Pequeños detalles hechos con cariño para [nuestra parroquia](/fotos.html)
 
-**Los domingos 22 y 29 de noviembre, a la salida de las misas, nuestra parroquia celebrará un mercadillo de Adviento y Navidad organizado por el [Grupo de Manualidades](https://sanfranciscoysantaclara.es/manualidades.html).** Una ocasión especial para preparar nuestros hogares para la llegada del Niño Jesús y, al mismo tiempo, colaborar con las necesidades de nuestra comunidad parroquial.
+**Los domingos 22 y 29 de noviembre, a la salida de las misas, nuestra parroquia celebrará un mercadillo de Adviento y [Navidad](/noticias/santoral/12-25-Navidad/) organizado por el [Grupo de Manualidades](https://sanfranciscoysantaclara.es/manualidades.html).** Una ocasión especial para preparar nuestros hogares para la llegada del Niño Jesús y, al mismo tiempo, colaborar con las necesidades de nuestra comunidad parroquial.
 
 ## Una Navidad que comienza en nuestras manos
 

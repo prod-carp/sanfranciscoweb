@@ -5,12 +5,12 @@ date = '2026-12-21T00:00:00+02:00'
 draft = false
 categorias = ["Parroquia"]
 weight = 0
-image = "/assets/images/blog/2026-12-21-horario-de-misas-navidades-2026.webp"
+image = "/assets/images/blog/default.webp"
 image_alt = "Parroquia San Francisco y Santa Clara de Asís celebrando misas navideñas"
 tags = []
 +++
 
-## Horario de misas en Navidad 2026
+## Horario de misas en [Navidad](/noticias/santoral/12-25-Navidad/) 2026
 
 La Parroquia de San Francisco y Santa Clara de Asís invita a toda la familia a vivir el misterio de la Natividad. Para compartir estos momentos de alegría y esperanza en la luz del Niño Jesús, se celebrarán las siguientes misas:
 

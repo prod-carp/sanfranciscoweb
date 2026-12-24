@@ -13,7 +13,7 @@ fechaInicio = 1
 fechaFin = 300 
 +++
 
-*Cada 2 de febrero, cuarenta días después de Navidad, la Iglesia celebra una fiesta llena de significado: María y José llevan al Niño Jesús al Templo de Jerusalén. Allí, dos ancianos, Simeón y Ana, reconocen en aquel pequeño al Salvador esperado. Un encuentro que nos invita a descubrir la luz de Cristo en nuestra propia vida.*
+*Cada 2 de febrero, cuarenta días después de [Navidad](/noticias/santoral/12-25-Navidad/), la Iglesia celebra una fiesta llena de significado: María y José llevan al Niño Jesús al Templo de Jerusalén. Allí, dos ancianos, Simeón y Ana, reconocen en aquel pequeño al Salvador esperado. Un encuentro que nos invita a descubrir la luz de Cristo en nuestra propia vida.*
 
 ## Un niño en brazos, una promesa cumplida
 

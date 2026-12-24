@@ -29,7 +29,7 @@ Después de esta explicación, todas las familias y los niños se acercaron a ve
 * Que cuide de nuestras familias y haga crecer en ellas el amor, la alegría y la unidad.
 * Que, siguiendo el ejemplo de San Francisco, todos podamos ser instrumentos de paz allí donde nos encontremos.
 
-La oración estuvo acompañada por los cantos del coro de San Esteban, que quiso unirse generosamente a la celebración y contribuyó a crear un ambiente de recogimiento, emoción y profunda alegría.
+La oración estuvo acompañada por los cantos del coro de [San Esteban](/noticias/santoral/12-26-San-Esteban/), que quiso unirse generosamente a la celebración y contribuyó a crear un ambiente de recogimiento, emoción y profunda alegría.
 
 Concluido este momento de oración y veneración de la reliquia, las familias se trasladaron al colegio, donde pudieron disfrutar de una jornada de convivencia con un castillo hinchable y diversos juegos preparados por miembros de la Parroquia de San José.
 

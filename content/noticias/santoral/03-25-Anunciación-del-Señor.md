@@ -123,7 +123,7 @@ La **Anunciación del Señor se celebra el 25 de marzo**.
 
 Es una **solemnidad**, es decir, una de las celebraciones de mayor importancia dentro del calendario litúrgico de la Iglesia.
 
-La fecha se celebra nueve meses antes de la Navidad, el 25 de diciembre. Así se expresa litúrgicamente que, desde la Encarnación, Jesús ya está verdaderamente presente en el seno de María.
+La fecha se celebra nueve meses antes de la [Navidad](/noticias/santoral/12-25-Navidad/), el 25 de diciembre. Así se expresa litúrgicamente que, desde la Encarnación, Jesús ya está verdaderamente presente en el seno de María.
 
 La celebración puede trasladarse cuando coincide con determinados días de la Semana Santa o de la Octava de Pascua, ya que esos días tienen precedencia litúrgica.
 

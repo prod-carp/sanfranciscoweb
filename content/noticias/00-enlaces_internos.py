@@ -302,15 +302,9 @@ ENLACES_INTERNOS = {
     "San Ambrosio": "/noticias/santoral/12-07-San-Ambrosio/",
     "Inmaculada Concepción": "/noticias/santoral/12-08-Inmaculada-Concepcion/",
     "san Juan de la Cruz": "/noticias/santoral/12-14-San-Juan-de-la-Cruz/",
-
-    # santoral\12-25-Navidad.md
-    # "PALABRA CLAVE": "/noticias/santoral/12-25-Navidad/",
-
-    # santoral\12-26-San-Esteban.md
-    # "PALABRA CLAVE": "/noticias/santoral/12-26-San-Esteban/",
-
-    # santoral\12-27-san-juan-evangelista.md
-    # "PALABRA CLAVE": "/noticias/santoral/12-27-san-juan-evangelista/",
+    "Navidad": "/noticias/santoral/12-25-Navidad/",
+    "san Esteban": "/noticias/santoral/12-26-San-Esteban/",
+    "san Juan evangelista": "/noticias/santoral/12-27-san-juan-evangelista/",
 
     # santoral\12-28-Los-Santos-Inocentes.md
     # "PALABRA CLAVE": "/noticias/santoral/12-28-Los-Santos-Inocentes/",

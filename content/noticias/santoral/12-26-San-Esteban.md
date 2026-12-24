@@ -300,7 +300,7 @@ Esta oración también puede convertirse en nuestra propia oración en momentos 
 
 ## ¿Cuándo se celebra San Esteban?
 
-La Iglesia celebra a **San Esteban el 26 de diciembre**, apenas un día después de la Navidad.
+La Iglesia celebra a **San Esteban el 26 de diciembre**, apenas un día después de la [Navidad](/noticias/santoral/12-25-Navidad/).
 
 Su celebración litúrgica es una **fiesta**.
 

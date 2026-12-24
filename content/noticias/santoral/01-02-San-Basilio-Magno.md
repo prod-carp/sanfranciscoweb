@@ -292,7 +292,7 @@ La Iglesia celebra a **San Basilio Magno el 2 de enero**.
 
 En el calendario romano, su memoria se celebra junto con la de **San Gregorio Nacianceno**, otro de los grandes Padres de la Iglesia de Oriente.
 
-La fecha se encuentra pocos días después de la Navidad y al comienzo del nuevo año.
+La fecha se encuentra pocos días después de la [Navidad](/noticias/santoral/12-25-Navidad/) y al comienzo del nuevo año.
 
 Es una buena oportunidad para recordar que la fe recibida de los apóstoles ha sido transmitida a través de generaciones de cristianos que dedicaron su vida a conocer, vivir y anunciar el Evangelio.
 

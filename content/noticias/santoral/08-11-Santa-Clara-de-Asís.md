@@ -179,7 +179,7 @@ En el calendario litúrgico romano es una **memoria obligatoria**.
 
 Santa Clara es considerada patrona de las **Clarisas** y también es tradicionalmente invocada como patrona de la televisión y de otros medios de comunicación.
 
-Esta última tradición está relacionada con un episodio de su vida en el que, encontrándose enferma y sin poder asistir a la celebración de la Navidad, habría contemplado milagrosamente desde su celda lo que estaba sucediendo en la iglesia.
+Esta última tradición está relacionada con un episodio de su vida en el que, encontrándose enferma y sin poder asistir a la celebración de la [Navidad](/noticias/santoral/12-25-Navidad/), habría contemplado milagrosamente desde su celda lo que estaba sucediendo en la iglesia.
 
 ## Un versículo para meditar
 

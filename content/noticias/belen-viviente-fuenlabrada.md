@@ -9,7 +9,7 @@ image = "/assets/images/blog/_20260709_163757.webp"
 tags = []
 +++
 
-Los próximos **26 y 27 de diciembre**, la parroquia de la [Sagrada Familia](/noticias/tiempo-liturgico/12-La-Sagrada-Familia/), en el barrio de Loranca (Fuenlabrada), celebrará la segunda edición de su Belén Viviente, una preciosa iniciativa que nos invita a adentrarnos en el misterio de la Navidad y contemplar el acontecimiento que cambió para siempre la historia de la humanidad: el nacimiento de Jesús.
+Los próximos **26 y 27 de diciembre**, la parroquia de la [Sagrada Familia](/noticias/tiempo-liturgico/12-La-Sagrada-Familia/), en el barrio de Loranca (Fuenlabrada), celebrará la segunda edición de su Belén Viviente, una preciosa iniciativa que nos invita a adentrarnos en el misterio de la [Navidad](/noticias/santoral/12-25-Navidad/) y contemplar el acontecimiento que cambió para siempre la historia de la humanidad: el nacimiento de Jesús.
 
 Bajo el lema **«Un niño cambia el mundo»**, decenas de actores y colaboradores llevan varias semanas trabajando con ilusión para ofrecer una representación que permitirá a pequeños y mayores trasladarse al Belén de hace más de dos mil años.
 

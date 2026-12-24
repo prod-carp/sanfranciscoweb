@@ -343,7 +343,7 @@ La **Epifanía del Señor se celebra el 6 de enero** en el calendario litúrgico
 
 Es una **solemnidad**, una de las celebraciones más importantes de la Iglesia.
 
-La fecha se encuentra dentro del tiempo de Navidad y está estrechamente relacionada con el nacimiento de Jesús.
+La fecha se encuentra dentro del tiempo de [Navidad](/noticias/santoral/12-25-Navidad/) y está estrechamente relacionada con el nacimiento de Jesús.
 
 En muchos países, incluido España, este día está profundamente unido a la tradición de los **Reyes Magos**, que recuerda la llegada de los Magos de Oriente para adorar al Niño Jesús.
 

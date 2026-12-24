@@ -351,7 +351,7 @@ Todo esto puede convertirse en una forma concreta de amar a Dios.
 
 ## ¿Cuándo se celebra la Sagrada Familia?
 
-La Iglesia celebra la **Fiesta de la Sagrada Familia de Jesús, María y José** dentro del tiempo de Navidad.
+La Iglesia celebra la **Fiesta de la Sagrada Familia de Jesús, María y José** dentro del tiempo de [Navidad](/noticias/santoral/12-25-Navidad/).
 
 La Fiesta de la Sagrada Familia se celebra el domingo que cae entre la Navidad y el Año Nuevo (o el 30 de diciembre si Navidad cae en domingo).
 

@@ -76,7 +76,7 @@ Por eso la Iglesia los contempla con especial ternura y reconoce en ellos a los 
 
 ## Los Santos Inocentes y el Niño Jesús
 
-Existe una relación profunda entre la historia de los Santos Inocentes y la Navidad.
+Existe una relación profunda entre la historia de los Santos Inocentes y la [Navidad](/noticias/santoral/12-25-Navidad/).
 
 Jesús acaba de nacer, pero desde el comienzo de su vida terrena aparece también el rechazo y la persecución.
 

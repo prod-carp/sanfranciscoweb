@@ -255,7 +255,7 @@ Ella es bendita porque Dios hizo grandes cosas en su vida y porque fue elegida p
 
 ## ¿Cuándo se celebra Santa María, Madre de Dios?
 
-La Iglesia celebra a **Santa María, Madre de Dios el 1 de enero**, ocho días después de la Navidad.
+La Iglesia celebra a **Santa María, Madre de Dios el 1 de enero**, ocho días después de la [Navidad](/noticias/santoral/12-25-Navidad/).
 
 Esta celebración tiene categoría de **solemnidad** y es la primera gran fiesta mariana del año.
 

@@ -85,7 +85,16 @@
         {
           "nombre": "Adoración nocturna",
           "descripcion": "2.º sábado de mes",
-          "hora": "18:30–23:30"
+          "hora": "18:30–23:30",
+          "desde": "10-05",
+          "hasta": "12-21"  
+        },
+        {
+          "nombre": "Adoración nocturna",
+          "descripcion": "2.º sábado de mes",
+          "hora": "18:30–23:30",
+          "desde": "01-15",
+          "hasta": "06-30"  
         }
       ]
     },

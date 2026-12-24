@@ -121,7 +121,7 @@ También [san Francisco de Asís](/sanfrancisco.html) profesó un profundo amor 
 
 Acercarnos a María durante el Adviento significa aprender de ella a preparar nuestro corazón para recibir a Cristo. Significa descubrir que Dios también puede hacerse presente en la sencillez de nuestra vida cotidiana, en nuestras familias, en nuestras preocupaciones y en nuestros pequeños gestos de amor.
 
-Por eso, este encuentro literario puede convertirse también en una oportunidad para profundizar en nuestra fe y prepararnos espiritualmente para la celebración de la Navidad.
+Por eso, este encuentro literario puede convertirse también en una oportunidad para profundizar en nuestra fe y prepararnos espiritualmente para la celebración de la [Navidad](/noticias/santoral/12-25-Navidad/).
 
 ## Información de la presentación
 
