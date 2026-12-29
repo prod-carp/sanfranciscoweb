@@ -181,9 +181,9 @@ ENLACES_INTERNOS = {
 
     "operación Kilo": "/noticias/parroquia/11-09-operacion-kilo/",
 
-    "novena a san Francisco": "/noticias/parroquia/24-09-Novena-San-Francisco/",
+    "novena a san Francisco": "/noticias/parroquia/24-09-novena-san-francisco/",
 
-    # "PALABRA CLAVE": "/noticias/santoral/01-01-María madre de Dios/",
+    "María madre de Dios": "/noticias/santoral/01-01-maría-madre-de-dios/",
 
     # santoral\01-02-San-Basilio-Magno.md
     # "PALABRA CLAVE": "/noticias/santoral/01-02-San-Basilio-Magno/",
@@ -289,25 +289,23 @@ ENLACES_INTERNOS = {
     "nuestra Señora del buen remedio": "/noticias/santoral/10-08-nuestra-senora-del-buen-remedio/",
     ("Virgen del Pilar","día del Pilar"): "/noticias/santoral/10-12-virgen-pilar/",
     "Santa Teresa de Jesús": "/noticias/santoral/10-15-Santa-Teresa-de-Jesús/",
-    "san Ignacio de Antioquía": "/noticias/santoral/10-17-San-Ignacio-de-Antioquia/",
-    "san Lucas": "/noticias/santoral/10-18-San-Lucas/",
+    "san Ignacio de Antioquía": "/noticias/santoral/10-17-san-ignacio-de-antioquia/",
+    "san Lucas": "/noticias/santoral/10-18-san-lucas/",
     "Pedro Alcántara": "/noticias/santoral/10-19-san-pedro-alcantara/",
-    "Juan Pablo II": "/noticias/santoral/10-22-San-Juan-Pablo-II/",
+    "Juan Pablo II": "/noticias/santoral/10-22-san-juan-pablo-ii/",
     "Juan Capistrano": "/noticias/santoral/10-23-san-juan-capistrano/",
-    "día de todos los santos": "/noticias/santoral/11-01-Todos-los-Santos/",
+    "día de todos los santos": "/noticias/santoral/11-01-todos-los-santos/",
     "Isabel de Hungría": "/noticias/santoral/11-17-santa-isabel-hungria/",
     "presentación de María": "/noticias/santoral/11-21-presentacion-maria/",
-    "san Andrés": "/noticias/santoral/11-30-San-Andres/",
-    "san Francisco Javier": "/noticias/santoral/12-03-San-Francisco-Javier/",
-    "San Ambrosio": "/noticias/santoral/12-07-San-Ambrosio/",
-    "Inmaculada Concepción": "/noticias/santoral/12-08-Inmaculada-Concepcion/",
-    "san Juan de la Cruz": "/noticias/santoral/12-14-San-Juan-de-la-Cruz/",
-    "Navidad": "/noticias/santoral/12-25-Navidad/",
-    "san Esteban": "/noticias/santoral/12-26-San-Esteban/",
+    "san Andrés": "/noticias/santoral/11-30-san-andres/",
+    "san Francisco Javier": "/noticias/santoral/12-03-san-francisco-javier/",
+    "San Ambrosio": "/noticias/santoral/12-07-san-ambrosio/",
+    "Inmaculada Concepción": "/noticias/santoral/12-08-inmaculada-concepcion/",
+    "san Juan de la Cruz": "/noticias/santoral/12-14-san-juan-de-la-cruz/",
+    "Navidad": "/noticias/santoral/12-25-navidad/",
+    "san Esteban": "/noticias/santoral/12-26-san-esteban/",
     "san Juan evangelista": "/noticias/santoral/12-27-san-juan-evangelista/",
-
-    # santoral\12-28-Los-Santos-Inocentes.md
-    # "PALABRA CLAVE": "/noticias/santoral/12-28-Los-Santos-Inocentes/",
+    "santos inocentes": "/noticias/santoral/12-28-los-santos-inocentes/",
 
     # tiempo liturgico\01-Bautismo-del-Señor.md
     # "PALABRA CLAVE": "/noticias/tiempo-liturgico/01-Bautismo-del-Señor/",

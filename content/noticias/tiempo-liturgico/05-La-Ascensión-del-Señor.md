@@ -131,7 +131,7 @@ Cuando atravesamos dificultades, enfermedades, pérdidas o momentos de incertidu
 
 Puede resultar sorprendente que, después de ver a Jesús subir al cielo, los discípulos regresaran a Jerusalén llenos de alegría.
 
-San Lucas dice:
+[San Lucas](/noticias/santoral/10-18-san-lucas/) dice:
 
 «Ellos se volvieron a Jerusalén con gran alegría» (Lc 24,52).
 

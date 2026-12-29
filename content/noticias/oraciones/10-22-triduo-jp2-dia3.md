@@ -17,7 +17,7 @@ fechaFin = 300
 
 En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.
 
-Lectura bíblica: «No tengáis miedo. Abrid, más todavía, abrid de par en par las puertas a Cristo» (san Juan Pablo II, homilía de inicio de su pontificado, 22 de octubre de 1978).
+Lectura bíblica: «No tengáis miedo. Abrid, más todavía, abrid de par en par las puertas a Cristo» (san [Juan Pablo II](/noticias/santoral/10-22-san-juan-pablo-ii/), homilía de inicio de su pontificado, 22 de octubre de 1978).
 
 Reflexión
 Estas palabras marcaron el comienzo de uno de los pontificados más importantes de la historia reciente de la Iglesia. San Juan Pablo II invitó al mundo entero a no tener miedo de Jesucristo, porque Cristo no viene a quitarnos la libertad ni la alegría, sino a mostrarnos el camino de la verdadera felicidad.

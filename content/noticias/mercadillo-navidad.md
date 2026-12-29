@@ -13,7 +13,7 @@ image = "/assets/images/manualidades.webp"
 
 **Los domingos 22 y 29 de noviembre, a la salida de las misas, nuestra parroquia celebrará un mercadillo de Adviento y [Navidad](/noticias/santoral/12-25-Navidad/) organizado por el [Grupo de Manualidades](https://sanfranciscoysantaclara.es/manualidades.html).** Una ocasión especial para preparar nuestros hogares para la llegada del Niño Jesús y, al mismo tiempo, colaborar con las necesidades de nuestra comunidad parroquial.
 
-## Una Navidad que comienza en nuestras manos
+## Una [Navidad](/noticias/santoral/12-25-navidad/) que comienza en nuestras manos
 
 Durante las últimas semanas, las integrantes del [Grupo de Manualidades](/manualidades.html) han dedicado tiempo, ilusión y mucho cariño a preparar una preciosa colección de adornos y detalles navideños. Cada pieza ha sido elaborada artesanalmente, pensando en quienes desean llenar sus hogares de la alegría y la esperanza que nos trae la Navidad.
 

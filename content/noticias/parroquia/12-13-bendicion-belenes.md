@@ -12,7 +12,7 @@ image = "/assets/images/manualidades/manualidades-jesus.webp"
 
 ## Bendecir al Niño Jesús: preparar nuestros hogares y nuestros corazones para la [Navidad](/noticias/santoral/12-25-Navidad/)
 
-*Una pequeña figura, un gran misterio. La tradición de bendecir las imágenes del Niño Jesús nos invita a recuperar el verdadero sentido de la Navidad y a acoger a Dios en nuestra vida cotidiana.*
+*Una pequeña figura, un gran misterio. La tradición de bendecir las imágenes del Niño Jesús nos invita a recuperar el verdadero sentido de la [Navidad](/noticias/santoral/12-25-navidad/) y a acoger a Dios en nuestra vida cotidiana.*
 
 El próximo **domingo 20 de diciembre, cuarto domingo de Adviento**, en nuestra parroquia de San Francisco y Santa Clara de Asís celebraremos la bendición de las figuras del Niño Jesús que colocaremos en los belenes de nuestros hogares.
 

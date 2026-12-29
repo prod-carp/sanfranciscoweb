@@ -179,7 +179,7 @@ La celebración del 12 de octubre quedó establecida a comienzos del siglo XVII 
 
 Con el paso del tiempo, esta fecha adquirió también una importancia histórica para España, pues coincide con la conmemoración tradicional de la llegada de Cristóbal Colón a América en 1492.
 
-La coincidencia contribuyó a vincular la advocación del Pilar con la historia de España y con los pueblos hispánicos. San Juan Pablo II destacó expresamente esta dimensión durante su visita a Zaragoza en octubre de 1984, al referirse a la Virgen del Pilar como patrona de la Hispanidad.
+La coincidencia contribuyó a vincular la advocación del Pilar con la historia de España y con los pueblos hispánicos. San [Juan Pablo II](/noticias/santoral/10-22-san-juan-pablo-ii/) destacó expresamente esta dimensión durante su visita a Zaragoza en octubre de 1984, al referirse a la Virgen del Pilar como patrona de la Hispanidad.
 
 La celebración nos invita a dar gracias por la fe recibida y a rezar por todos los pueblos que han conocido el Evangelio a lo largo de la historia.
 

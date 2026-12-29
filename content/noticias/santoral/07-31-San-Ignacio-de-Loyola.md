@@ -99,7 +99,7 @@ Ignacio fue elegido como primer superior general de la orden.
 
 Desde Roma organizó la nueva comunidad y envió misioneros a diferentes partes del mundo.
 
-Uno de ellos fue san Francisco Javier, que llevó el Evangelio hasta lugares muy lejanos de Asia.
+Uno de ellos fue [san Francisco Javier](/noticias/santoral/12-03-san-francisco-javier/), que llevó el Evangelio hasta lugares muy lejanos de Asia.
 
 ## Servir a la Iglesia
 

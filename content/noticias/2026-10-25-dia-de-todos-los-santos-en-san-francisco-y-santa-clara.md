@@ -17,7 +17,7 @@ Nuestros santos patronos, san Francisco y [santa Clara](/santaclara.html), nos e
 
 Para vivir con intensidad este misterio de comunión, la parroquia ha preparado los siguientes encuentros litúrgicos:
 
-- **[Misa](/noticias/oraciones/2026-08-01-guia-para-participar-en-la-santa-misa/) de vísperas del Día de Todos los Santos:** 31 de octubre a las **19:30 h**.
+- **[Misa](/noticias/oraciones/2026-08-01-guia-para-participar-en-la-santa-misa/) de vísperas del [Día de Todos los Santos](/noticias/santoral/11-01-todos-los-santos/):** 31 de octubre a las **19:30 h**.
 - **Misa de Todos los Santos con niños y celebración de Holywins:** 1 de noviembre a las **11:00 h**.
 - **Misa del Día de Todos los Santos:** 1 de noviembre a las **12:30 h**.
 - **Misa por todos los fieles difuntos:** 2 de noviembre a las **19:30 h**.

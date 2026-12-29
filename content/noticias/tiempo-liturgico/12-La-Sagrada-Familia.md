@@ -5,7 +5,7 @@ date = '2026-12-27T00:00:00+02:00'
 draft = false
 categorias = ["Tiempo Litúrgico"]
 tags = ["importante"]
-diasDestacado = 5
+diasDestacado = 3
 weight = 0
 image = "/assets/images/blog/TT-sagradafamilia.webp"
 tipoFecha = "sagrada-familia"
@@ -161,7 +161,7 @@ José obedecía las indicaciones que recibía de Dios.
 
 Y Jesús vivía en obediencia a sus padres durante su infancia.
 
-San Lucas resume esta etapa diciendo:
+[San Lucas](/noticias/santoral/10-18-san-lucas/) resume esta etapa diciendo:
 
 «Bajó con ellos y vino a Nazaret y estaba sujeto a ellos» (Lc 2,51).
 
@@ -353,7 +353,7 @@ Todo esto puede convertirse en una forma concreta de amar a Dios.
 
 La Iglesia celebra la **Fiesta de la Sagrada Familia de Jesús, María y José** dentro del tiempo de [Navidad](/noticias/santoral/12-25-Navidad/).
 
-La Fiesta de la Sagrada Familia se celebra el domingo que cae entre la Navidad y el Año Nuevo (o el 30 de diciembre si Navidad cae en domingo).
+La Fiesta de la Sagrada Familia se celebra el domingo que cae entre la [Navidad](/noticias/santoral/12-25-navidad/) y el Año Nuevo (o el 30 de diciembre si Navidad cae en domingo).
 
 Por eso, la fecha concreta puede cambiar de un año a otro.
 

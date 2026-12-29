@@ -139,7 +139,7 @@ La Iglesia celebra el **Bautismo del Señor después de la solemnidad de la Epif
 
 La fecha concreta puede variar según el calendario de cada país, pero normalmente se celebra el **domingo posterior a la Epifanía**.
 
-Esta celebración sirve como puente entre el tiempo de Navidad y el comienzo del **Tiempo Ordinario**, recordándonos que Jesús, después de manifestarse al mundo, comienza su misión pública.
+Esta celebración sirve como puente entre el tiempo de [Navidad](/noticias/santoral/12-25-navidad/) y el comienzo del **Tiempo Ordinario**, recordándonos que Jesús, después de manifestarse al mundo, comienza su misión pública.
 
 ## Un versículo para meditar
 

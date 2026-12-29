@@ -45,7 +45,7 @@ Queridos hermanos, comenzamos hoy nuestra novena a la Inmaculada contemplando el
 
 El ángel no llama a María por su nombre, sino que la llama «llena de gracia». Es decir, María está completamente llena del amor de Dios. En ella no hay espacio para el pecado, porque toda su vida pertenece al Señor.
 
-La Inmaculada Concepción significa que María, desde el primer instante de su existencia, fue preservada del pecado original por una gracia especial de Dios, en atención a los méritos de Jesucristo, su Hijo.
+La [Inmaculada Concepción](/noticias/santoral/12-08-inmaculada-concepcion/) significa que María, desde el primer instante de su existencia, fue preservada del pecado original por una gracia especial de Dios, en atención a los méritos de Jesucristo, su Hijo.
 
 María no es grande porque se haya apartado de Dios, sino porque Dios ha hecho grandes cosas en ella.
 
@@ -85,7 +85,7 @@ Te confiamos nuestra vida, nuestras familias, nuestra parroquia y todas nuestras
 
 Enséñanos a amar a Jesús sobre todas las cosas y a vivir siempre en la gracia de Dios.
 
-Que, siguiendo tu ejemplo, podamos caminar con fe hacia la Navidad y un día alcanzar la alegría eterna del cielo.
+Que, siguiendo tu ejemplo, podamos caminar con fe hacia la [Navidad](/noticias/santoral/12-25-navidad/) y un día alcanzar la alegría eterna del cielo.
 
 Amén.
 

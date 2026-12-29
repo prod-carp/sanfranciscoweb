@@ -86,7 +86,7 @@ Sin embargo, el mal no tiene la última palabra.
 
 Dios protege a Jesús por medio de José, que escucha su voz y actúa con prontitud. La [Sagrada Familia](/noticias/tiempo-liturgico/12-La-Sagrada-Familia/) huye a Egipto y permanece allí hasta que pasa el peligro.
 
-De esta manera, la historia de los Santos Inocentes forma parte del misterio de la Navidad: **el Hijo de Dios ha venido al mundo, pero su llegada también provoca oposición en quienes rechazan la verdad y quieren conservar su poder.**
+De esta manera, la historia de los Santos Inocentes forma parte del misterio de la [Navidad](/noticias/santoral/12-25-navidad/): **el Hijo de Dios ha venido al mundo, pero su llegada también provoca oposición en quienes rechazan la verdad y quieren conservar su poder.**
 
 ## Un Evangelio que también habla del sufrimiento
 

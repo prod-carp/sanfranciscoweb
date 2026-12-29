@@ -227,7 +227,7 @@ Sin embargo, su vida sencilla tenía un valor enorme ante Dios.
 
 ## José y Jesús en Nazaret
 
-El Evangelio de san Lucas resume los años de Jesús en Nazaret diciendo:
+El Evangelio de [san Lucas](/noticias/santoral/10-18-san-lucas/) resume los años de Jesús en Nazaret diciendo:
 
 «Jesús iba creciendo en sabiduría, en estatura y en gracia ante Dios y ante los hombres».  
 **Lucas 2,52**

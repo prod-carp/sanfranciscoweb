@@ -308,7 +308,7 @@ Esta fecha tiene un significado muy profundo.
 
 Después de celebrar el nacimiento de Jesús el 25 de diciembre, la Iglesia recuerda inmediatamente a uno de los primeros testigos que entregaron su vida por Él.
 
-De esta manera, la liturgia nos recuerda que la Navidad no es solamente una celebración tierna del nacimiento de un niño.
+De esta manera, la liturgia nos recuerda que la [Navidad](/noticias/santoral/12-25-navidad/) no es solamente una celebración tierna del nacimiento de un niño.
 
 El Niño que nace en Belén es el Salvador.
 

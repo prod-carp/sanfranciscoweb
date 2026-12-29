@@ -111,7 +111,7 @@ Su vida sacerdotal estuvo marcada por la celebración de la Eucaristía, la orac
 
 También soportó numerosos sufrimientos físicos y espirituales, procurando ofrecerlos a Dios con fe.
 
-Fue **beatificado por san [Juan Pablo II](/noticias/santoral/10-22-San-Juan-Pablo-II/) el 2 de mayo de 1999** y **canonizado el 16 de junio de 2002**, también por san Juan Pablo II, en una multitudinaria celebración en Roma.
+Fue **beatificado por san [Juan Pablo II](/noticias/santoral/10-22-San-Juan-Pablo-II/) el 2 de mayo de 1999** y **canonizado el 16 de junio de 2002**, también por san [Juan Pablo II](/noticias/santoral/10-22-san-juan-pablo-ii/), en una multitudinaria celebración en Roma.
 
 La Iglesia lo presenta como un ejemplo de sacerdote que buscó llevar a las personas hacia Cristo y ayudarlas a descubrir la misericordia de Dios.
 

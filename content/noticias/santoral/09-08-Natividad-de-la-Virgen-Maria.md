@@ -61,7 +61,7 @@ Por eso, para los cristianos, celebrar su nacimiento no es solamente recordar qu
 
 La Iglesia enseña que María fue concebida sin pecado original desde el primer instante de su existencia. Este privilegio recibe el nombre de **[Inmaculada Concepción](/noticias/santoral/12-08-Inmaculada-Concepcion/)**.
 
-Es importante no confundir la Inmaculada Concepción con el nacimiento de María.
+Es importante no confundir la [Inmaculada Concepción](/noticias/santoral/12-08-inmaculada-concepcion/) con el nacimiento de María.
 
 La **Inmaculada Concepción** se refiere al momento en que María fue concebida en el vientre de su madre, santa Ana. La **Natividad de María**, en cambio, celebra su nacimiento.
 

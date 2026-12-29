@@ -27,7 +27,7 @@ En 1208, la Virgen María se apareció a Santo Domingo de Guzmán y le entregó 
 
 ## Estructura del Santo Rosario
 
-El Santo Rosario está compuesto por 20 misterios, divididos en cuatro ciclos de cinco misterios cada uno: Gozosos, Luminosos, Dolorosos y Gloriosos. Originalmente eran solo 15, pero en el año 2002, el Papa San Juan Pablo II añadió los Misterios Luminosos en su Carta Apostólica *Rosarium Virginis Mariae* .
+El Santo Rosario está compuesto por 20 misterios, divididos en cuatro ciclos de cinco misterios cada uno: Gozosos, Luminosos, Dolorosos y Gloriosos. Originalmente eran solo 15, pero en el año 2002, el Papa San [Juan Pablo II](/noticias/santoral/10-22-san-juan-pablo-ii/) añadió los Misterios Luminosos en su Carta Apostólica *Rosarium Virginis Mariae* .
 
 **Los misterios se rezan según el día de la semana:**
 

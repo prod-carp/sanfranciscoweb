@@ -46,7 +46,7 @@ La historia de ambos nos recuerda que la conversión de una persona puede necesi
 
 En el año 384, Agustín llegó a Milán para trabajar como profesor de retórica.
 
-Allí conoció a san Ambrosio, obispo de Milán. Al principio se acercó a escuchar sus predicaciones por interés intelectual, pero poco a poco comenzó a descubrir la profundidad espiritual de la fe cristiana.
+Allí conoció a [san Ambrosio](/noticias/santoral/12-07-san-ambrosio/), obispo de Milán. Al principio se acercó a escuchar sus predicaciones por interés intelectual, pero poco a poco comenzó a descubrir la profundidad espiritual de la fe cristiana.
 
 Agustín empezó a comprender que muchas de las dificultades que tenía con la Biblia podían entenderse de otra manera y que la fe cristiana contenía una sabiduría mucho más profunda de lo que había pensado.
 

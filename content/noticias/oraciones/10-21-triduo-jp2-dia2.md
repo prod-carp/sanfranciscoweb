@@ -20,7 +20,7 @@ En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.
 Lectura bíblica: «Yo he venido para que tengan vida y la tengan abundante» (Jn 10,10).
 
 Reflexión
-San Juan Pablo II amó profundamente la vida humana, desde su comienzo hasta su final natural. Comprendió que cada persona tiene una dignidad inmensa porque ha sido creada a imagen de Dios y amada personalmente por Él.
+San [Juan Pablo II](/noticias/santoral/10-22-san-juan-pablo-ii/) amó profundamente la vida humana, desde su comienzo hasta su final natural. Comprendió que cada persona tiene una dignidad inmensa porque ha sido creada a imagen de Dios y amada personalmente por Él.
 Defendió con valentía la vida de los niños por nacer, acompañó a los jóvenes, animó a los matrimonios a vivir su vocación con fidelidad y recordó a los ancianos y enfermos que nunca dejan de ser valiosos a los ojos de Dios.
 También enseñó que la familia es un lugar privilegiado donde se aprende a amar, a perdonar, a compartir y a descubrir a Dios. Una familia cristiana no es una familia perfecta, sino una familia que, a pesar de sus dificultades, procura caminar unida y deja que Cristo habite en su hogar.
 Hoy necesitamos recuperar esa mirada. A veces la sociedad valora a las personas por lo que producen, por su juventud, por su salud o por su utilidad. Pero para Dios cada vida importa. Cada anciano, cada enfermo, cada niño y cada persona que se siente sola tiene una dignidad que nadie puede arrebatarle.

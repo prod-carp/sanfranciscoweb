@@ -31,7 +31,7 @@ Además, cuenta con ambientación musical y sonora que acompaña al jugador dura
 
 Esta iniciativa nos muestra cómo las nuevas tecnologías también pueden convertirse en herramientas para transmitir la fe y acercar el Evangelio a las nuevas generaciones.
 
-Es una estupenda oportunidad para compartir un rato en familia durante estas fiestas, especialmente con los más pequeños de la casa, despertando su curiosidad por el relato de la Navidad y ayudándoles a descubrir quién es el verdadero protagonista de estas celebraciones.
+Es una estupenda oportunidad para compartir un rato en familia durante estas fiestas, especialmente con los más pequeños de la casa, despertando su curiosidad por el relato de la [Navidad](/noticias/santoral/12-25-navidad/) y ayudándoles a descubrir quién es el verdadero protagonista de estas celebraciones.
 
 ## Todos estamos llamados a buscar a Jesús
 

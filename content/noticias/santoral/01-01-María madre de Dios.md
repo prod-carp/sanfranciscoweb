@@ -13,7 +13,7 @@ fechaInicio = 1
 fechaFin = 300
 +++
 
-## ¿Por qué llamamos a María Madre de Dios?
+## ¿Por qué llamamos a [María Madre de Dios](/noticias/santoral/01-01-maría-madre-de-dios/)?
 
 Llamar a María **Madre de Dios** puede parecer sorprendente al principio. ¿Cómo puede una criatura ser madre de Dios, si Dios existe desde toda la eternidad?
 
@@ -138,7 +138,7 @@ El pesebre nos muestra así la humildad de Dios y la grandeza de la maternidad d
 
 Después del nacimiento de Jesús, los pastores cuentan lo que han visto y oído.
 
-San Lucas nos dice que María:
+[San Lucas](/noticias/santoral/10-18-san-lucas/) nos dice que María:
 
 «Conservaba todas estas cosas, meditándolas en su corazón».  
 **Lucas 2,19**

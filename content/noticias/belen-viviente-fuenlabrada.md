@@ -15,7 +15,7 @@ Bajo el lema **«Un niño cambia el mundo»**, decenas de actores y colaboradore
 
 La representación contará con diferentes escenas, ambientación, música y numerosos elementos escénicos que ayudarán a los asistentes a sumergirse en la historia de la Natividad. En esta segunda edición colaborarán también algunos colegios y el Ayuntamiento de Fuenlabrada.
 
-## Una Navidad para vivir y compartir
+## Una [Navidad](/noticias/santoral/12-25-navidad/) para vivir y compartir
 
 Más allá de la propia representación, esta iniciativa nace con una profunda vocación evangelizadora: acercar el mensaje del Evangelio a todas las personas, tanto a quienes participan habitualmente en la vida de la Iglesia como a quienes se encuentran más alejados de ella.
 

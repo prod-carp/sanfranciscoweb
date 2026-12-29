@@ -45,7 +45,7 @@ José tuvo que viajar desde Nazaret hasta Belén, la ciudad de David, porque per
 
 María estaba embarazada y, mientras se encontraban allí, llegó el momento del nacimiento.
 
-San Lucas relata:
+[San Lucas](/noticias/santoral/10-18-san-lucas/) relata:
 
 «Y dio a luz a su hijo primogénito, lo envolvió en pañales y lo acostó en un pesebre» (Lc 2,7).
 

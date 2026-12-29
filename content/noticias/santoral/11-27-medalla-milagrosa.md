@@ -42,7 +42,7 @@ En las medallas se ve también una corona de doce estrellas. Conviene introducir
 
 El Directorio sobre la piedad popular y la liturgia la describe como un «microcosmos mariano»: una pequeña síntesis visual que recuerda la Redención, el amor de los corazones de Jesús y María, la intercesión de la Virgen, la Iglesia y la relación entre el cielo y la tierra, la vida presente y la eterna. Esa riqueza de símbolos explica por qué la medalla no es simplemente un adorno: puede ayudarnos a recordar y meditar las verdades de la fe.
 
-## La Inmaculada Concepción y la confianza en María
+## La [Inmaculada Concepción](/noticias/santoral/12-08-inmaculada-concepcion/) y la confianza en María
 
 La invocación de la medalla —«sin pecado concebida»— está relacionada con el dogma de la Inmaculada Concepción, proclamado por Pío IX en 1854, veinticuatro años después de las apariciones de 1830. La doctrina enseña que María fue preservada del pecado original desde el primer instante de su concepción por una gracia singular de Dios, en atención a los méritos de Jesucristo. [La santidad](/noticias/formacion/la-santidad-cotidiana-amistad-que-conduce-a-la-vida-eterna/) de María es fruto de la gracia salvadora de Cristo, acogida en ella de modo pleno. La documentación pontificia sobre Catalina presenta la difusión de la medalla como una preparación providencial del pueblo cristiano para la definición de ese dogma.
 

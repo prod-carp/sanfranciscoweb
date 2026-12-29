@@ -19,7 +19,7 @@ En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.
 
 ### Oración inicial
 
-Oh Dios, rico en misericordia, que elegiste a san Juan Pablo II para guiar a tu Iglesia en tiempos difíciles y anunciar al mundo la alegría del Evangelio, concédenos, por su intercesión, una fe firme, una esperanza viva y una caridad ardiente. Por Jesucristo, nuestro Señor. Amén.
+Oh Dios, rico en misericordia, que elegiste a san [Juan Pablo II](/noticias/santoral/10-22-san-juan-pablo-ii/) para guiar a tu Iglesia en tiempos difíciles y anunciar al mundo la alegría del Evangelio, concédenos, por su intercesión, una fe firme, una esperanza viva y una caridad ardiente. Por Jesucristo, nuestro Señor. Amén.
 
 Lectura bíblica: «Vosotros sois la luz del mundo» (Mt 5,14).
 

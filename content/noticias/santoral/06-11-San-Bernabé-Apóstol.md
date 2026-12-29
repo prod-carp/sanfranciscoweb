@@ -26,7 +26,7 @@ Aunque no perteneció al grupo de los Doce Apóstoles elegidos por Jesús durant
 
 Uno de los primeros testimonios sobre Bernabé aparece en los Hechos de los Apóstoles.
 
-San Lucas cuenta que Bernabé vendió un campo que poseía y entregó el dinero a los apóstoles para ayudar a la comunidad cristiana:
+[San Lucas](/noticias/santoral/10-18-san-lucas/) cuenta que Bernabé vendió un campo que poseía y entregó el dinero a los apóstoles para ayudar a la comunidad cristiana:
 
 «Tenía un campo y lo vendió; llevó el dinero y lo puso a los pies de los apóstoles» (Hch 4,37).
 

@@ -87,7 +87,7 @@ Te confiamos nuestra vida, nuestras familias, nuestra parroquia y todas nuestras
 
 Enséñanos a amar a Jesús sobre todas las cosas y a vivir siempre en la gracia de Dios.
 
-Que, siguiendo tu ejemplo, podamos caminar con fe hacia la Navidad y un día alcanzar la alegría eterna del cielo.
+Que, siguiendo tu ejemplo, podamos caminar con fe hacia la [Navidad](/noticias/santoral/12-25-navidad/) y un día alcanzar la alegría eterna del cielo.
 
 Amén.
 

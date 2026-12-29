@@ -33,7 +33,7 @@ Amén.
 
 ## Día noveno · 7 de diciembre
 
-María, puerta de la Navidad
+María, puerta de la [Navidad](/noticias/santoral/12-25-navidad/)
 
 **Palabra de Dios**
 
