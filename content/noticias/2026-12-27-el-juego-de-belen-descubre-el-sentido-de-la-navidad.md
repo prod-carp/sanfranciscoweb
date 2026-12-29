@@ -12,7 +12,7 @@ tags = []
 
 **¿Te imaginas convertirte en uno de aquellos pastores que recibieron el anuncio del nacimiento de Jesús y recorrer las calles de Belén hasta encontrar al Niño Dios?**
 
-Con motivo de la Navidad, Goya Producciones nos invita a vivir una original aventura interactiva a través de *El juego de Belén*, un pequeño videojuego online, que se completa en unos pocos minutos, y que nos permite acercarnos al misterio del nacimiento de Jesús de una forma entretenida, educativa y diferente.
+Con motivo de la [Navidad](/noticias/santoral/12-25-Navidad/), Goya Producciones nos invita a vivir una original aventura interactiva a través de *El juego de Belén*, un pequeño videojuego online, que se completa en unos pocos minutos, y que nos permite acercarnos al misterio del nacimiento de Jesús de una forma entretenida, educativa y diferente.
 
 ## Una noche que cambiará la historia
 
@@ -45,7 +45,7 @@ Encontrar al Niño Jesús no debería ser únicamente el objetivo de un videojue
 
 ## ¿Te atreves a encontrar el portal de Belén?
 
-Desde nuestra parroquia os animamos a descubrir esta bonita iniciativa de Goya Producciones. Podéis jugar gratuitamente desde el navegador, sin necesidad de instalar ninguna aplicación, tanto desde el ordenador como desde un dispositivo móvil.
+Desde [nuestra parroquia](/fotos.html) os animamos a descubrir esta bonita iniciativa de Goya Producciones. Podéis jugar gratuitamente desde el navegador, sin necesidad de instalar ninguna aplicación, tanto desde el ordenador como desde un dispositivo móvil.
 
 **[Jugar ahora a El juego de Belén](https://www.goyaproducciones.com/juego-de-navidad/)**
 

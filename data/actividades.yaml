@@ -202,6 +202,12 @@
   fin: "13:30"
   visible: anular
 
+- titulo: "Operación Kilo"
+  fecha: "2027-01-17"
+  hora: "12:00"
+  fin: "13:30"
+  visible: true
+
 
 # ------------ACTIVIDADES MENSUALES -------------
 
@@ -229,8 +235,10 @@
     dia: domingo
     ordinal: 2
     periodos:
-      - fecha-inicio: "11-07"
-        fecha-fin: "07-15"
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-22"
+      - fecha-inicio: "01-13"
+        fecha-fin: "06-20"
 
 - titulo: "Operación Kilo"
   hora: "12:00"
@@ -242,8 +250,10 @@
     dia: domingo
     ordinal: 2
     periodos:
-      - fecha-inicio: "11-07"
-        fecha-fin: "07-15"
+      - fecha-inicio: "10-02"
+        fecha-fin: "12-22"
+      - fecha-inicio: "01-13"
+        fecha-fin: "06-20"
 
 # Segundo sabado de cada mes
 - titulo: "Adoración nocturna"
